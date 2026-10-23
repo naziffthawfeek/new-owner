@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { LayoutDashboard, Building2, Bookmark, MessageSquare, UserCog, ShieldCheck } from "lucide-react";
+import { LayoutDashboard, Building2, Bookmark, MessageSquare, UserCog, User, ShieldCheck } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -10,6 +10,7 @@ const ITEMS = [
   { label: "My listings", to: "/dashboard/listings", icon: Building2 },
   { label: "Saved businesses", to: "/dashboard/saved", icon: Bookmark },
   { label: "Inquiries", to: "/dashboard/inquiries", icon: MessageSquare },
+  { label: "My profile", to: "/profile", icon: User },
   { label: "Account", to: "/dashboard/settings", icon: UserCog },
 ];
 

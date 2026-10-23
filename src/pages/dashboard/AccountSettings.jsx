@@ -1,19 +1,16 @@
 import React, { useEffect, useState } from "react";
-import { Loader2, LogOut, Upload, ShieldCheck } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { Link } from "react-router-dom";
+import { AlertCircle, ArrowUpRight, ImagePlus, Loader2, LogOut, ShieldCheck, Trash2 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
 import { useToast } from "@/components/ui/use-toast";
-import { Image } from "@/components/ui/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-
-const PREFERENCES = [
-  { value: "platform_only", label: "Platform messages only (recommended)" },
-  { value: "email", label: "Email me about inquiries" },
-  { value: "phone", label: "Phone calls are acceptable" },
-];
+import ProfileAvatar from "@/components/profile/ProfileAvatar";
+import AvatarUploadDialog from "@/components/profile/AvatarUploadDialog";
+import { DISTRICTS } from "@/lib/marketplace";
+import { BIO_LIMIT, CONTACT_OPTIONS, USERNAME_HINT, saveProfile } from "@/lib/profile";
 
 export default function AccountSettings() {
   const { user, logout, checkUserAuth } = useAuth();
@@ -28,8 +25,9 @@ export default function AccountSettings() {
     contact_preference: "platform_only",
   });
   const [saving, setSaving] = useState(false);
-  const [uploading, setUploading] = useState(false);
+  const [avatarOpen, setAvatarOpen] = useState(false);
   const [errors, setErrors] = useState({});
+  const [formError, setFormError] = useState("");
 
   useEffect(() => {
     if (!user) return;
@@ -54,49 +52,18 @@ export default function AccountSettings() {
     });
   };
 
-  const uploadAvatar = async (event) => {
-    const file = event.target.files?.[0];
-    if (!file) return;
-    setUploading(true);
-    try {
-      const result = await base44.integrations.Core.UploadPublicFile({ file });
-      if (result?.file_url) setField("avatar_url", result.file_url);
-    } catch (err) {
-      console.error(err);
-      toast({ title: "Photo upload failed", variant: "destructive" });
-    } finally {
-      setUploading(false);
-    }
-  };
-
   const save = async (event) => {
     event.preventDefault();
-    const nextErrors = {};
-    if (!form.display_name.trim()) nextErrors.display_name = "Add the name buyers and sellers will see.";
-    if (form.username && !/^[a-z0-9_.]{3,24}$/.test(form.username)) {
-      nextErrors.username = "Use 3–24 characters: lowercase letters, numbers, underscore or dot.";
-    }
-    if (Object.keys(nextErrors).length) {
-      setErrors(nextErrors);
-      return;
-    }
-
+    setErrors({});
+    setFormError("");
     setSaving(true);
     try {
-      await base44.auth.updateMe({
-        display_name: form.display_name.trim(),
-        username: form.username.trim(),
-        phone: form.phone.trim(),
-        location: form.location.trim(),
-        bio: form.bio.trim(),
-        avatar_url: form.avatar_url,
-        contact_preference: form.contact_preference,
-      });
+      await saveProfile(user, form);
       await checkUserAuth();
       toast({ title: "Profile updated", description: "Your account details have been saved." });
     } catch (err) {
-      console.error(err);
-      toast({ title: "Could not save changes", variant: "destructive" });
+      if (err?.fieldErrors) setErrors(err.fieldErrors);
+      setFormError(err?.message || "Could not save changes. Please try again.");
     } finally {
       setSaving(false);
     }
@@ -104,39 +71,63 @@ export default function AccountSettings() {
 
   return (
     <div>
-      <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Account</p>
-      <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">
-        Profile and settings
-      </h1>
-      <p className="mt-2 text-[13px] text-muted-foreground">
-        The same account buys and sells. Your email is never shown publicly.
-      </p>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Account</p>
+          <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">
+            Profile and settings
+          </h1>
+          <p className="mt-2 text-[13px] text-muted-foreground">
+            The same account buys and sells. Your email is never shown publicly.
+          </p>
+        </div>
+        <Button asChild variant="outline" className="gap-1.5">
+          <Link to="/profile">
+            View my profile <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </Button>
+      </div>
 
       <form onSubmit={save} className="mt-7 space-y-6">
+        {formError ? (
+          <div className="flex items-start gap-2 rounded-md border border-rose-200 bg-rose-50 px-3 py-2.5 text-[12.5px] text-rose-800">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" /> {formError}
+          </div>
+        ) : null}
+
         <div className="rounded-lg border border-border bg-card p-5 sm:p-6">
           <h2 className="text-[13px] font-medium text-navy">Public profile</h2>
 
-          <div className="mt-4 flex items-center gap-4">
-            <span className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full bg-navy text-lg font-medium text-sand">
-              {form.avatar_url ? (
-                <Image src={form.avatar_url} alt="" className="h-full w-full object-cover" />
-              ) : (
-                (form.display_name || user?.email || "N").slice(0, 2).toUpperCase()
-              )}
-            </span>
+          <div className="mt-4 flex flex-wrap items-center gap-4">
+            <ProfileAvatar
+              src={form.avatar_url}
+              name={form.display_name || user?.full_name}
+              size="lg"
+            />
             <div>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                className="gap-1.5"
-                disabled={uploading}
-                onClick={() => document.getElementById("avatar-file")?.click()}
-              >
-                {uploading ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Upload className="h-3.5 w-3.5" />}
-                Change photo
-              </Button>
-              <input id="avatar-file" type="file" accept="image/*" onChange={uploadAvatar} className="hidden" />
+              <div className="flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  className="gap-1.5"
+                  onClick={() => setAvatarOpen(true)}
+                >
+                  <ImagePlus className="h-3.5 w-3.5" />
+                  {form.avatar_url ? "Change photo" : "Upload photo"}
+                </Button>
+                {form.avatar_url ? (
+                  <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className="gap-1.5 text-navy/60"
+                    onClick={() => setField("avatar_url", "")}
+                  >
+                    <Trash2 className="h-3.5 w-3.5" /> Remove
+                  </Button>
+                ) : null}
+              </div>
               <p className="mt-1.5 text-[10.5px] text-muted-foreground">
                 Optional. Stored publicly — anyone with the link can open it.
               </p>
@@ -161,19 +152,21 @@ export default function AccountSettings() {
             </div>
             <div>
               <Label htmlFor="username" className="text-[12.5px]">
-                Username
+                Username <span className="text-rose-600">*</span>
               </Label>
               <Input
                 id="username"
                 value={form.username}
-                onChange={(event) => setField("username", event.target.value.toLowerCase())}
-                placeholder="e.g. nimal.perera"
+                onChange={(event) => setField("username", event.target.value.replace(/\s/g, ""))}
+                placeholder="nimal_perera"
                 className="mt-1.5 text-[13px]"
-                maxLength={24}
+                maxLength={20}
               />
               {errors.username ? (
                 <p className="mt-1.5 text-[11.5px] text-rose-700">{errors.username}</p>
-              ) : null}
+              ) : (
+                <p className="mt-1.5 text-[11px] text-muted-foreground">{USERNAME_HINT}</p>
+              )}
             </div>
             <div>
               <Label htmlFor="phone" className="text-[12.5px]">
@@ -185,21 +178,29 @@ export default function AccountSettings() {
                 onChange={(event) => setField("phone", event.target.value)}
                 placeholder="+94 7X XXX XXXX"
                 className="mt-1.5 text-[13px]"
-                maxLength={30}
+                maxLength={20}
               />
+              {errors.phone ? (
+                <p className="mt-1.5 text-[11.5px] text-rose-700">{errors.phone}</p>
+              ) : null}
             </div>
             <div>
               <Label htmlFor="location" className="text-[12.5px]">
                 Location
               </Label>
-              <Input
+              <select
                 id="location"
                 value={form.location}
                 onChange={(event) => setField("location", event.target.value)}
-                placeholder="District or city"
-                className="mt-1.5 text-[13px]"
-                maxLength={60}
-              />
+                className="mt-1.5 w-full rounded-md border border-input bg-white px-3 py-2.5 text-[13px] text-navy focus:outline-none"
+              >
+                <option value="">Not specified</option>
+                {DISTRICTS.map((district) => (
+                  <option key={district.name} value={`${district.name} District`}>
+                    {district.name} District
+                  </option>
+                ))}
+              </select>
             </div>
           </div>
 
@@ -212,10 +213,11 @@ export default function AccountSettings() {
               value={form.bio}
               onChange={(event) => setField("bio", event.target.value)}
               rows={3}
-              maxLength={500}
+              maxLength={BIO_LIMIT}
               placeholder="Optional — for example the sectors you are interested in."
               className="mt-1.5 resize-none text-[13px]"
             />
+            {errors.bio ? <p className="mt-1.5 text-[11.5px] text-rose-700">{errors.bio}</p> : null}
           </div>
 
           <div className="mt-4 sm:max-w-sm">
@@ -228,7 +230,7 @@ export default function AccountSettings() {
               onChange={(event) => setField("contact_preference", event.target.value)}
               className="mt-1.5 w-full rounded-md border border-input bg-white px-3 py-2.5 text-[13px] text-navy focus:outline-none"
             >
-              {PREFERENCES.map((option) => (
+              {CONTACT_OPTIONS.map((option) => (
                 <option key={option.value} value={option.value}>
                   {option.label}
                 </option>
@@ -264,12 +266,19 @@ export default function AccountSettings() {
           </div>
           <div className="flex justify-between gap-3">
             <dt className="text-muted-foreground">Role</dt>
-            <dd className="inline-flex items-center gap-1.5 text-navy capitalize">
+            <dd className="inline-flex items-center gap-1.5 capitalize text-navy">
               <ShieldCheck className="h-3.5 w-3.5 text-gold-600" /> {user?.role || "user"}
             </dd>
           </div>
         </dl>
       </div>
+
+      <AvatarUploadDialog
+        open={avatarOpen}
+        onOpenChange={setAvatarOpen}
+        currentUrl={form.avatar_url}
+        onSaved={(url) => setField("avatar_url", url)}
+      />
     </div>
   );
 }

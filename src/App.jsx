@@ -26,6 +26,9 @@ import SavedBusinesses from '@/pages/dashboard/SavedBusinesses';
 import Inquiries from '@/pages/dashboard/Inquiries';
 import InquiryDetail from '@/pages/dashboard/InquiryDetail';
 import AccountSettings from '@/pages/dashboard/AccountSettings';
+import Profile from '@/pages/Profile';
+import ProfileEdit from '@/pages/ProfileEdit';
+import PublicProfile from '@/pages/PublicProfile';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ForgotPassword from '@/pages/ForgotPassword';
@@ -69,6 +72,7 @@ const AuthenticatedApp = () => {
         <Route path="/help" element={<Help />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/u/:username" element={<PublicProfile />} />
       </Route>
 
       <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
@@ -82,6 +86,8 @@ const AuthenticatedApp = () => {
           <Route path="/dashboard/inquiries" element={<Inquiries />} />
           <Route path="/dashboard/inquiries/:id" element={<InquiryDetail />} />
           <Route path="/dashboard/settings" element={<AccountSettings />} />
+          <Route path="/profile" element={<Profile />} />
+          <Route path="/profile/edit" element={<ProfileEdit />} />
         </Route>
         <Route path="/admin" element={<AdminDashboard />} />
       </Route>
