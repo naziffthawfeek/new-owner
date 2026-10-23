@@ -11,6 +11,25 @@ module.exports = {
   			sm: 'calc(var(--radius) - 4px)'
   		},
   		colors: {
+  			navy: {
+  				DEFAULT: '#0E2138',
+  				950: '#071523',
+  				900: '#0B1C31',
+  				800: '#12293F',
+  				700: '#1B3A55',
+  				600: '#2A4E6D'
+  			},
+  			gold: {
+  				DEFAULT: '#B99B58',
+  				600: '#A4863F',
+  				500: '#C2A566',
+  				100: '#F1E7D2',
+  				50: '#F8F2E6'
+  			},
+  			sand: {
+  				DEFAULT: '#F7F4EC',
+  				dark: '#EFEAE0'
+  			},
   			background: 'hsl(var(--background))',
   			foreground: 'hsl(var(--foreground))',
   			card: {
@@ -84,11 +103,16 @@ module.exports = {
   				to: {
   					height: '0'
   				}
+  			},
+  			'fade-up': {
+  				from: { opacity: '0', transform: 'translateY(12px)' },
+  				to: { opacity: '1', transform: 'translateY(0)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'fade-up': 'fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both'
   		}
   	}
   },
