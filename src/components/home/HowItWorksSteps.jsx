@@ -22,16 +22,24 @@ const STEPS = [
 export default function HowItWorksSteps({ tone = "light", className }) {
   const dark = tone === "dark";
   return (
-    <div className={cn("grid gap-px overflow-hidden rounded-lg border", dark ? "border-white/10 bg-white/10" : "border-border bg-border", className)}>
+    <div className={cn("grid gap-3 sm:gap-4", className)}>
       {STEPS.map((step) => (
         <div
           key={step.number}
-          className={cn("p-6 sm:p-7", dark ? "bg-navy" : "bg-card")}
+          className={cn(
+            "group rounded-2xl p-5 sm:p-6",
+            dark ? "border border-white/10 bg-navy" : "glass lift press"
+          )}
         >
-          <span className={cn("font-display text-sm", dark ? "text-gold-500" : "text-gold-600")}>
+          <span
+            className={cn(
+              "font-display text-sm transition duration-300",
+              dark ? "text-gold-500" : "text-gold-600 group-hover:text-gold-500"
+            )}
+          >
             {step.number}
           </span>
-          <h3 className={cn("mt-3 font-display text-[19px]", dark ? "text-sand" : "text-navy")}>
+          <h3 className={cn("mt-2.5 font-display text-[18px] sm:text-[19px]", dark ? "text-sand" : "text-navy")}>
             {step.title}
           </h3>
           <p

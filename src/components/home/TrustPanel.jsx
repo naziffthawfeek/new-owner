@@ -21,14 +21,18 @@ const ITEMS = [
 
 export default function TrustPanel() {
   return (
-    <div className="grid gap-6 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-3">
       {ITEMS.map((item) => (
-        <div key={item.title} className="rounded-lg border border-border bg-card p-6">
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-gold-50 text-gold-600">
+        <div key={item.title} className="group glass lift press rounded-2xl p-5 sm:p-6">
+          <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100/70 text-gold-600 ring-1 ring-white/70 transition duration-300 group-hover:bg-gold-500/25">
             <item.icon className="h-[17px] w-[17px]" strokeWidth={1.6} />
           </span>
-          <h3 className="mt-4 text-[14.5px] font-medium leading-snug text-navy">{item.title}</h3>
-          <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{item.body}</p>
+          <h3 className="mt-4 text-[14px] font-medium leading-snug text-navy sm:text-[14.5px]">
+            {item.title}
+          </h3>
+          <p className="mt-2 text-[12.5px] leading-relaxed text-muted-foreground sm:text-[13px]">
+            {item.body}
+          </p>
         </div>
       ))}
     </div>

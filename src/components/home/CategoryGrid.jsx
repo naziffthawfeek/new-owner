@@ -17,20 +17,20 @@ export default function CategoryGrid({ counts = {}, limit = 8 }) {
           <Link
             key={category.name}
             to={`/explore?category=${encodeURIComponent(category.name)}`}
-            className="group flex items-start gap-3.5 rounded-lg border border-border bg-card p-4 transition hover:border-navy/20 hover:bg-white hover:shadow-[0_16px_35px_-28px_rgba(11,28,49,0.5)]"
+            className="group glass lift press flex items-center gap-3.5 rounded-2xl p-3.5 sm:items-start sm:p-4"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-sand text-navy/70 transition group-hover:bg-navy group-hover:text-gold-500">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/70 text-navy/70 ring-1 ring-white/70 transition duration-300 group-hover:bg-navy group-hover:text-gold-500">
               <CategoryIcon name={category.icon} className="h-[17px] w-[17px]" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block text-[13.5px] font-medium leading-snug text-navy">
+              <span className="block text-[13px] font-medium leading-snug text-navy sm:text-[13.5px]">
                 {category.name}
               </span>
-              <span className="mt-1 block text-[11.5px] text-muted-foreground">
+              <span className="mt-1 block text-[11px] text-muted-foreground sm:text-[11.5px]">
                 {counts[category.name] || 0} {counts[category.name] === 1 ? "listing" : "listings"}
               </span>
             </span>
-            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-navy/20 transition group-hover:text-gold-600" />
+            <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-navy/25 transition duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold-600" />
           </Link>
         ))}
       </div>

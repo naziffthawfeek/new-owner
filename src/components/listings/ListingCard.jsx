@@ -10,13 +10,13 @@ export default function ListingCard({ listing }) {
   const photo = listing.photos?.[0];
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card transition duration-300 hover:-translate-y-0.5 hover:border-navy/20 hover:shadow-[0_22px_45px_-30px_rgba(11,28,49,0.45)]">
-      <Link to={`/business/${listing.id}`} className="relative block aspect-[4/3] overflow-hidden bg-sand">
+    <article className="group glass lift press relative flex h-full flex-col overflow-hidden rounded-2xl">
+      <Link to={`/business/${listing.id}`} className="sheen relative block aspect-[4/3] overflow-hidden bg-sand">
         {photo ? (
           <Image
             src={photo}
             alt={listing.title}
-            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]"
+            className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-sand to-sand-dark text-navy/25">
@@ -42,17 +42,17 @@ export default function ListingCard({ listing }) {
         <SaveButton listing={listing} />
       </div>
 
-      <Link to={`/business/${listing.id}`} className="flex flex-1 flex-col p-5">
+      <Link to={`/business/${listing.id}`} className="flex flex-1 flex-col p-4 sm:p-5">
         <div className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-gold-600">
           <CategoryIcon category={listing.category} className="h-3.5 w-3.5" />
           <span className="truncate">{listing.category}</span>
         </div>
 
-        <h3 className="mt-2.5 line-clamp-2 font-display text-[17px] font-medium leading-snug text-navy">
+        <h3 className="mt-2 line-clamp-2 font-display text-[16px] font-medium leading-snug text-navy sm:mt-2.5 sm:text-[17px]">
           {listing.title}
         </h3>
 
-        <p className="mt-2 flex items-center gap-1.5 text-[13px] text-muted-foreground">
+        <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-muted-foreground sm:text-[13px]">
           <MapPin className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
           <span className="truncate">
             {listing.location ? `${listing.location}, ` : ""}
@@ -75,7 +75,7 @@ export default function ListingCard({ listing }) {
           ) : null}
         </div>
 
-        <div className="mt-5 flex items-end justify-between border-t border-border pt-4">
+        <div className="mt-4 flex items-end justify-between border-t border-white/60 pt-4 sm:mt-5">
           <div>
             <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Asking price</p>
             <p className="mt-1 font-display text-lg text-navy">{formatCompactLKR(listing.asking_price)}</p>

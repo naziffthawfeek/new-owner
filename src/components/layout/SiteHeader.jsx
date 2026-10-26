@@ -23,7 +23,7 @@ export default function SiteHeader() {
   const close = () => setOpen(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border/80 bg-white/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-white/60 bg-white/75 backdrop-blur-xl">
       <div className="container-page flex h-[72px] items-center justify-between gap-3">
         <Wordmark />
 
