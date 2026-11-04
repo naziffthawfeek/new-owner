@@ -28,7 +28,7 @@ export default function SiteHeader() {
         <Wordmark />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          {NAV.map((item) => (
+          {isAuthenticated ? NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -41,7 +41,7 @@ export default function SiteHeader() {
             >
               {item.label}
             </NavLink>
-          ))}
+          )) : null}
         </nav>
 
         <div className="flex items-center gap-2">
@@ -96,7 +96,7 @@ export default function SiteHeader() {
       {open ? (
         <div className="border-t border-border bg-white px-5 pb-6 pt-3 sm:hidden">
           <nav className="flex flex-col" aria-label="Mobile navigation">
-            {NAV.map((item) => (
+            {isAuthenticated ? NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
@@ -108,7 +108,7 @@ export default function SiteHeader() {
               >
                 {item.label}
               </Link>
-            ))}
+            )) : null}
 
             {isAuthenticated ? (
               <>

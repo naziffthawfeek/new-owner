@@ -2,7 +2,9 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import Hero from "@/components/home/Hero";
+import GuestHome from "@/components/home/GuestHome";
 import CategoryGrid from "@/components/home/CategoryGrid";
 import HowItWorksSteps from "@/components/home/HowItWorksSteps";
 import TrustPanel from "@/components/home/TrustPanel";
@@ -22,6 +24,7 @@ function SectionHeading({ eyebrow, title, action }) {
 }
 
 export default function Home() {
+  const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [featured, setFeatured] = useState([]);
   const [recent, setRecent] = useState([]);
@@ -29,6 +32,11 @@ export default function Home() {
   const [total, setTotal] = useState(null);
 
   useEffect(() => {
+    if (!isAuthenticated) {
+      setLoading(false);
+      return undefined;
+    }
+
     let active = true;
 
     async function load() {
@@ -63,7 +71,11 @@ export default function Home() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isAuthenticated]);
+
+  if (!isAuthenticated) {
+    return <GuestHome />;
+  }
 
   const featuredItems = featured.length
     ? featured
