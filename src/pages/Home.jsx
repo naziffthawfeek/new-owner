@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import Hero from "@/components/home/Hero";
 import SampleListings from "@/components/home/SampleListings";
+import PriorityListings from "@/components/home/PriorityListings";
 import HowItWorksSteps from "@/components/home/HowItWorksSteps";
 import TrustPanel from "@/components/home/TrustPanel";
 
@@ -23,21 +24,40 @@ export default function Home() {
   const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [samples, setSamples] = useState([]);
-  const [sampleCount, setSampleCount] = useState(null);
+  const [priority, setPriority] = useState([]);
+  const [listingCount, setListingCount] = useState(null);
 
   useEffect(() => {
     let active = true;
 
     async function load() {
       try {
-        const query = { status: "published", is_demo: true };
-        const [count, page] = await Promise.all([
-          base44.entities.BusinessListing.count(query),
-          base44.entities.BusinessListing.filter(query, { sort: "-published_date", limit: 6 }),
-        ]);
-        if (!active) return;
-        setSampleCount(count);
-        setSamples(page?.items || []);
+        if (isAuthenticated) {
+          const [featuredPage, recentPage, publishedCount] = await Promise.all([
+            base44.entities.BusinessListing.filter(
+              { status: "published", featured: true },
+              { sort: "-published_date", limit: 3 }
+            ),
+            base44.entities.BusinessListing.filter(
+              { status: "published" },
+              { sort: "-published_date", limit: 3 }
+            ),
+            base44.entities.BusinessListing.count({ status: "published" }),
+          ]);
+          if (!active) return;
+          const featured = featuredPage?.items || [];
+          setPriority(featured.length ? featured : recentPage?.items || []);
+          setListingCount(publishedCount);
+        } else {
+          const query = { status: "published", is_demo: true };
+          const [sampleCount, page] = await Promise.all([
+            base44.entities.BusinessListing.count(query),
+            base44.entities.BusinessListing.filter(query, { sort: "-published_date", limit: 6 }),
+          ]);
+          if (!active) return;
+          setSamples(page?.items || []);
+          setListingCount(sampleCount);
+        }
       } finally {
         if (active) setLoading(false);
       }
@@ -47,13 +67,17 @@ export default function Home() {
     return () => {
       active = false;
     };
-  }, []);
+  }, [isAuthenticated]);
 
   return (
     <>
-      <Hero listingCount={sampleCount} />
+      <Hero listingCount={listingCount} />
 
-      <SampleListings items={samples} loading={loading} isAuthenticated={isAuthenticated} />
+      {isAuthenticated ? (
+        <PriorityListings items={priority} loading={loading} />
+      ) : (
+        <SampleListings items={samples} loading={loading} isAuthenticated={false} />
+      )}
 
       <section className="container-page pb-10 sm:pb-14 lg:pb-20">
         <SectionHeading eyebrow="How it works" title="Three steps from browsing to ownership" />

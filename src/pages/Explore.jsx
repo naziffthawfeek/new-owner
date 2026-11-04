@@ -42,7 +42,8 @@ export default function Explore() {
     async (nextCursor) => {
       const id = ++requestId.current;
       const query = buildListingFilter(filters);
-      const [page, count] = await Promise.all([
+      const priorityFirst = !nextCursor && sort === "newest";
+      const [page, count, priorityPage] = await Promise.all([
         base44.entities.BusinessListing.filter(
           query,
           nextCursor
@@ -50,10 +51,22 @@ export default function Explore() {
             : { sort: sortFor(sort), limit: PAGE_SIZE }
         ),
         nextCursor ? Promise.resolve(null) : base44.entities.BusinessListing.count(query),
+        priorityFirst
+          ? base44.entities.BusinessListing.filter(
+              { ...query, featured: true },
+              { sort: "-published_date", limit: 3 }
+            )
+          : Promise.resolve(null),
       ]);
       if (id !== requestId.current) return;
       const pageItems = page?.items || [];
-      setItems((previous) => (nextCursor ? [...previous, ...pageItems] : pageItems));
+      const priorityItems = priorityPage?.items || [];
+      const priorityIds = new Set(priorityItems.map((item) => item.id));
+      setItems((previous) =>
+        nextCursor
+          ? [...previous, ...pageItems]
+          : [...priorityItems, ...pageItems.filter((item) => !priorityIds.has(item.id))]
+      );
       setCursor(page?.next_cursor || null);
       setHasMore(Boolean(page?.has_more));
       if (count !== null) setTotal(count);
