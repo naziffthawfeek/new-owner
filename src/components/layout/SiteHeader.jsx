@@ -96,6 +96,16 @@ export default function SiteHeader() {
       {open ? (
         <div className="border-t border-border bg-white px-5 pb-6 pt-3 sm:hidden">
           <nav className="flex flex-col" aria-label="Mobile navigation">
+            {isAuthenticated ? (
+              <Link
+                to="/"
+                onClick={close}
+                className="border-b border-border/60 py-3 text-sm font-medium text-navy/70"
+              >
+                Home
+              </Link>
+            ) : null}
+
             {isAuthenticated ? NAV.map((item) => (
               <Link
                 key={item.to}

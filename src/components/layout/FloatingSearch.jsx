@@ -1,12 +1,34 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Search, X } from "lucide-react";
+
+const SCROLL_TRIGGER = 240;
 
 export default function FloatingSearch() {
   const navigate = useNavigate();
+  const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [keyword, setKeyword] = useState("");
+  const [scrolled, setScrolled] = useState(false);
   const inputRef = useRef(null);
+
+  const needsScroll = pathname.startsWith("/explore");
+
+  useEffect(() => {
+    setOpen(false);
+    setKeyword("");
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!needsScroll) {
+      setScrolled(false);
+      return undefined;
+    }
+    const onScroll = () => setScrolled(window.scrollY > SCROLL_TRIGGER);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [needsScroll]);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -27,6 +49,10 @@ export default function FloatingSearch() {
     setKeyword("");
     navigate(term ? `/explore?q=${encodeURIComponent(term)}` : "/explore");
   };
+
+  // Hidden where the page already shows its own main search bar.
+  if (pathname === "/") return null;
+  if (needsScroll && !scrolled) return null;
 
   return (
     <div className="fixed bottom-5 right-4 z-50 flex flex-col items-end gap-2 sm:bottom-7 sm:right-6">

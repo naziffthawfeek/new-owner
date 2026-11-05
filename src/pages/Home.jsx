@@ -2,10 +2,8 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { useAuth } from "@/lib/AuthContext";
 import Hero from "@/components/home/Hero";
 import SampleListings from "@/components/home/SampleListings";
-import PriorityListings from "@/components/home/PriorityListings";
 import HowItWorksSteps from "@/components/home/HowItWorksSteps";
 import TrustPanel from "@/components/home/TrustPanel";
 
@@ -21,63 +19,37 @@ function SectionHeading({ eyebrow, title }) {
 }
 
 export default function Home() {
-  const { isAuthenticated } = useAuth();
   const [loading, setLoading] = useState(true);
   const [samples, setSamples] = useState([]);
-  const [priority, setPriority] = useState([]);
   const [listingCount, setListingCount] = useState(null);
 
   useEffect(() => {
     let active = true;
+    const query = { status: "published", is_demo: true };
 
-    async function load() {
-      try {
-        if (isAuthenticated) {
-          const [featuredPage, recentPage, publishedCount] = await Promise.all([
-            base44.entities.BusinessListing.filter(
-              { status: "published", featured: true },
-              { sort: "-published_date", limit: 3 }
-            ),
-            base44.entities.BusinessListing.filter(
-              { status: "published" },
-              { sort: "-published_date", limit: 3 }
-            ),
-            base44.entities.BusinessListing.count({ status: "published" }),
-          ]);
-          if (!active) return;
-          const featured = featuredPage?.items || [];
-          setPriority(featured.length ? featured : recentPage?.items || []);
-          setListingCount(publishedCount);
-        } else {
-          const query = { status: "published", is_demo: true };
-          const [sampleCount, page] = await Promise.all([
-            base44.entities.BusinessListing.count(query),
-            base44.entities.BusinessListing.filter(query, { sort: "-published_date", limit: 6 }),
-          ]);
-          if (!active) return;
-          setSamples(page?.items || []);
-          setListingCount(sampleCount);
-        }
-      } finally {
+    Promise.all([
+      base44.entities.BusinessListing.count(query),
+      base44.entities.BusinessListing.filter(query, { sort: "-published_date", limit: 6 }),
+    ])
+      .then(([count, page]) => {
+        if (!active) return;
+        setSamples(page?.items || []);
+        setListingCount(count);
+      })
+      .finally(() => {
         if (active) setLoading(false);
-      }
-    }
+      });
 
-    load();
     return () => {
       active = false;
     };
-  }, [isAuthenticated]);
+  }, []);
 
   return (
     <>
       <Hero listingCount={listingCount} />
 
-      {isAuthenticated ? (
-        <PriorityListings items={priority} loading={loading} />
-      ) : (
-        <SampleListings items={samples} loading={loading} isAuthenticated={false} />
-      )}
+      <SampleListings items={samples} loading={loading} isAuthenticated={false} />
 
       <section className="container-page pb-10 sm:pb-14 lg:pb-20">
         <SectionHeading eyebrow="How it works" title="Three steps from browsing to ownership" />
@@ -110,11 +82,10 @@ export default function Home() {
               </p>
             </div>
             <Link
-              to={isAuthenticated ? "/list-business" : "/register"}
+              to="/register"
               className="press inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-gold-500 px-5 py-3.5 text-[14px] font-medium text-navy-950 transition duration-300 hover:bg-gold-100 hover:shadow-[0_18px_40px_-18px_rgba(194,165,102,0.8)] sm:w-auto sm:py-3 sm:text-[13.5px]"
             >
-              {isAuthenticated ? "List Your Business" : "Create free account"}{" "}
-              <ArrowRight className="h-3.5 w-3.5 transition duration-300 group-hover:translate-x-0.5" />
+              Create free account <ArrowRight className="h-3.5 w-3.5 transition duration-300 group-hover:translate-x-0.5" />
             </Link>
           </div>
         </div>

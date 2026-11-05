@@ -9,7 +9,7 @@ import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from '@/components/ProtectedRoute';
 import PublicLayout from '@/components/layout/PublicLayout';
 import DashboardLayout from '@/components/layout/DashboardLayout';
-import Home from '@/pages/Home';
+import HomeGate from '@/pages/HomeGate';
 import Explore from '@/pages/Explore';
 import BusinessDetail from '@/pages/BusinessDetail';
 import Categories from '@/pages/Categories';
@@ -63,7 +63,7 @@ const AuthenticatedApp = () => {
       <Route path="/reset-password" element={<ResetPassword />} />
 
       <Route element={<PublicLayout />}>
-        <Route path="/" element={<Home />} />
+        <Route path="/" element={<HomeGate />} />
       </Route>
 
       <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
