@@ -24,7 +24,7 @@ export default function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/60 bg-white/75 backdrop-blur-xl">
-      <div className="container-page flex h-[72px] items-center justify-between gap-3">
+      <div className="container-page flex h-[72px] items-center justify-between gap-2 sm:gap-3">
         <Wordmark />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
@@ -74,7 +74,7 @@ export default function SiteHeader() {
               </Link>
               <Link
                 to="/register"
-                className="inline-flex items-center gap-1.5 rounded-md bg-navy px-3.5 py-2.5 text-[13px] font-medium text-sand transition hover:bg-navy-800 sm:px-4"
+                className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md bg-navy px-3 py-2 text-[12px] font-medium text-sand transition hover:bg-navy-800 sm:px-4 sm:py-2.5 sm:text-[13px]"
               >
                 Create account
               </Link>

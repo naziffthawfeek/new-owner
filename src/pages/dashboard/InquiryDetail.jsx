@@ -232,9 +232,9 @@ export default function InquiryDetail() {
             const mine = message.sender_id === user.id;
             return (
               <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[85%] sm:max-w-[70%]`}>
+                <div className={`max-w-[85%] min-w-0 sm:max-w-[70%]`}>
                   <div
-                    className={`rounded-lg px-4 py-3 text-[13px] leading-relaxed ${
+                    className={`whitespace-pre-wrap break-words rounded-lg px-4 py-3 text-[13px] leading-relaxed ${
                       mine
                         ? "rounded-br-sm bg-navy text-sand/90"
                         : "rounded-bl-sm border border-border bg-sand/50 text-navy/80"

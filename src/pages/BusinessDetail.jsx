@@ -163,7 +163,7 @@ export default function BusinessDetail() {
         </div>
       ) : null}
 
-      <div className="mt-5 grid gap-10 lg:grid-cols-[1fr_360px] lg:gap-12">
+      <div className="mt-5 grid gap-8 md:grid-cols-[minmax(0,1fr)_280px] md:items-start md:gap-8 lg:gap-12 xl:grid-cols-[minmax(0,1fr)_360px]">
         <div className="min-w-0">
           <ListingGallery listing={listing} />
 
@@ -208,7 +208,7 @@ export default function BusinessDetail() {
 
           <section className="mt-9 border-t border-border pt-8">
             <h2 className="font-display text-[20px] text-navy">About this business</h2>
-            <div className="mt-3 space-y-3 text-[14px] leading-[1.75] text-navy/75">
+            <div className="mt-3 space-y-3 break-words text-[14px] leading-[1.75] text-navy/75">
               {listing.description?.split("\n").filter(Boolean).map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -297,7 +297,7 @@ export default function BusinessDetail() {
           {listing.assets_included ? (
             <section className="mt-9 border-t border-border pt-8">
               <h2 className="font-display text-[20px] text-navy">Assets and equipment included</h2>
-              <p className="mt-3 whitespace-pre-line text-[13.5px] leading-relaxed text-navy/75">
+              <p className="mt-3 whitespace-pre-line break-words text-[13.5px] leading-relaxed text-navy/75">
                 {listing.assets_included}
               </p>
             </section>

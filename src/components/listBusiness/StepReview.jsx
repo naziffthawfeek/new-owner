@@ -11,7 +11,7 @@ function Row({ label, value }) {
   return (
     <div className="flex justify-between gap-4 border-b border-border/70 py-2 last:border-0">
       <span className="text-[12px] text-muted-foreground">{label}</span>
-      <span className="max-w-[65%] text-right text-[12.5px] text-navy">{value || "—"}</span>
+      <span className="max-w-[65%] break-words text-right text-[12.5px] text-navy">{value || "—"}</span>
     </div>
   );
 }
@@ -107,7 +107,7 @@ export default function StepReview({ form, setField, goToStep }) {
 
       <Block title={`Photographs (${form.photos.length})`} onEdit={() => goToStep(4)}>
         {form.photos.length ? (
-          <div className="grid grid-cols-4 gap-2">
+          <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
             {form.photos.map((photo) => (
               <Image
                 key={photo}

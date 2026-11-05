@@ -103,7 +103,7 @@ export default function PublicProfile() {
           </div>
 
           {profile.bio ? (
-            <p className="mt-8 max-w-2xl text-[14px] leading-relaxed text-sand/75">{profile.bio}</p>
+            <p className="mt-8 max-w-2xl break-words text-[14px] leading-relaxed text-sand/75">{profile.bio}</p>
           ) : null}
         </div>
       </section>

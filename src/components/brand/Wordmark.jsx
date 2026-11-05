@@ -20,10 +20,10 @@ export default function Wordmark({ variant = "dark", className, to = "/" }) {
           strokeLinecap="square"
         />
       </svg>
-      <span className="flex flex-col leading-none">
+      <span className="flex min-w-0 flex-col leading-none">
         <span
           className={cn(
-            "font-display text-[20px] leading-none tracking-[-0.01em]",
+            "whitespace-nowrap font-display text-[18px] leading-none tracking-[-0.01em] sm:text-[20px]",
             light ? "text-sand" : "text-navy"
           )}
         >
@@ -31,7 +31,7 @@ export default function Wordmark({ variant = "dark", className, to = "/" }) {
         </span>
         <span
           className={cn(
-            "mt-1 text-[9px] font-medium uppercase tracking-[0.22em]",
+            "mt-1 whitespace-nowrap text-[8px] font-medium uppercase tracking-[0.22em] sm:text-[9px]",
             light ? "text-gold-500" : "text-gold-600"
           )}
         >
