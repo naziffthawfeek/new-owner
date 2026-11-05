@@ -83,10 +83,10 @@ export default function PublicProfile() {
               <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-500">
                 Member profile
               </p>
-              <h1 className="mt-2 font-display text-[28px] leading-tight sm:text-[36px]">
+              <h1 className="mt-2 break-words font-display text-[26px] leading-tight sm:text-[36px]">
                 {profile.display_name}
               </h1>
-              <p className="mt-1 text-[13px] text-sand/60">@{profile.username}</p>
+              <p className="mt-1 break-all text-[13px] text-sand/60">@{profile.username}</p>
 
               <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12px] text-sand/70">
                 {profile.location ? (

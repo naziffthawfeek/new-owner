@@ -78,8 +78,8 @@ export default function Profile() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div className="min-w-0">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">My profile</p>
           <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">
             How others see you
@@ -88,14 +88,14 @@ export default function Profile() {
             Your name, photo, biography and general location appear on your public profile.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <Button asChild className="gap-1.5">
+        <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">
+          <Button asChild className="w-full gap-1.5 sm:w-auto">
             <Link to="/profile/edit">
               <Pencil className="h-3.5 w-3.5" /> Edit profile
             </Link>
           </Button>
           {username ? (
-            <Button asChild variant="outline" className="gap-1.5">
+            <Button asChild variant="outline" className="w-full gap-1.5 sm:w-auto">
               <Link to={`/u/${username}`}>
                 <Eye className="h-3.5 w-3.5" /> Public view
               </Link>
@@ -125,15 +125,15 @@ export default function Profile() {
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <ProfileAvatar src={profile?.avatar_url || user?.avatar_url} name={name} size="xl" />
               <div className="min-w-0 flex-1">
-                <h2 className="font-display text-[24px] leading-tight text-navy">{name}</h2>
+                <h2 className="break-words font-display text-[22px] leading-tight text-navy sm:text-[24px]">{name}</h2>
                 {username ? (
-                  <p className="mt-1 text-[13px] text-muted-foreground">@{username}</p>
+                  <p className="mt-1 break-all text-[13px] text-muted-foreground">@{username}</p>
                 ) : (
                   <p className="mt-1 text-[13px] text-muted-foreground">No username yet</p>
                 )}
 
                 {profile?.bio ? (
-                  <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-navy/75">{profile.bio}</p>
+                  <p className="mt-3 max-w-xl break-words text-[13.5px] leading-relaxed text-navy/75">{profile.bio}</p>
                 ) : (
                   <p className="mt-3 text-[13px] text-muted-foreground">
                     Add a short biography so buyers and sellers know what you focus on.
@@ -162,19 +162,19 @@ export default function Profile() {
               These never appear on your public profile or in listing data.
             </p>
             <dl className="mt-4 space-y-3 text-[12.5px]">
-              <div className="flex flex-wrap justify-between gap-2 border-b border-border/70 pb-3">
+              <div className="grid gap-1 border-b border-border/70 pb-3 sm:flex sm:flex-wrap sm:justify-between sm:gap-2">
                 <dt className="text-muted-foreground">Email</dt>
-                <dd className="inline-flex items-center gap-1.5 text-navy">
-                  <Mail className="h-3.5 w-3.5 text-navy/40" /> {user?.email}
+                <dd className="inline-flex min-w-0 break-all text-left items-center gap-1.5 text-navy">
+                  <Mail className="h-3.5 w-3.5 shrink-0 text-navy/40" /> {user?.email}
                 </dd>
               </div>
-              <div className="flex flex-wrap justify-between gap-2 border-b border-border/70 pb-3">
+              <div className="grid gap-1 border-b border-border/70 pb-3 sm:flex sm:flex-wrap sm:justify-between sm:gap-2">
                 <dt className="text-muted-foreground">Phone</dt>
                 <dd className="text-navy">{user?.phone || "Not added"}</dd>
               </div>
-              <div className="flex flex-wrap justify-between gap-2">
+              <div className="grid gap-1 sm:flex sm:flex-wrap sm:justify-between sm:gap-2">
                 <dt className="text-muted-foreground">Role and account type</dt>
-                <dd className="inline-flex items-center gap-1.5 capitalize text-navy">
+                <dd className="inline-flex min-w-0 break-words items-start gap-1.5 capitalize text-navy sm:items-center">
                   <ShieldCheck className="h-3.5 w-3.5 text-gold-600" /> {user?.role || "user"} · unified buyer
                   and seller account
                 </dd>
