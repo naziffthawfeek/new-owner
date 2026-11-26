@@ -98,8 +98,8 @@ export default function MyListings() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4">
+        <div className="min-w-0">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Selling</p>
           <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">
             My listings
@@ -108,14 +108,14 @@ export default function MyListings() {
             Drafts, listings in review and published businesses — with the actions available for each.
           </p>
         </div>
-        <Button asChild className="gap-1.5">
+        <Button asChild className="w-full gap-1.5 sm:w-auto">
           <Link to="/list-business">
             <Plus className="h-4 w-4" /> New listing
           </Link>
         </Button>
       </div>
 
-      <div className="-mx-1 mt-6 flex gap-1 overflow-x-auto pb-1">
+      <div className="mt-6 flex flex-wrap gap-1.5">
         {TABS.map((item) => {
           const count =
             item.key === "all"

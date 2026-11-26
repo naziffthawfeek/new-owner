@@ -69,8 +69,8 @@ export default function Overview() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between sm:gap-4">
+        <div className="min-w-0">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">
             My dashboard
           </p>
@@ -81,7 +81,7 @@ export default function Overview() {
             Manage your listings, saved businesses and buyer conversations in one place.
           </p>
         </div>
-        <Button asChild className="gap-1.5">
+        <Button asChild className="w-full gap-1.5 sm:w-auto">
           <Link to="/list-business">
             <Plus className="h-4 w-4" /> List a business
           </Link>

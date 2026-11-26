@@ -71,8 +71,8 @@ export default function AccountSettings() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">
+        <div className="min-w-0">
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Account</p>
           <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">
             Profile and settings
@@ -81,7 +81,7 @@ export default function AccountSettings() {
             The same account buys and sells. Your email is never shown publicly.
           </p>
         </div>
-        <Button asChild variant="outline" className="gap-1.5">
+        <Button asChild variant="outline" className="w-full gap-1.5 sm:w-auto">
           <Link to="/profile">
             View my profile <ArrowUpRight className="h-3.5 w-3.5" />
           </Link>
@@ -255,16 +255,16 @@ export default function AccountSettings() {
 
       <div className="mt-8 rounded-lg border border-border bg-card p-5">
         <h2 className="text-[13px] font-medium text-navy">Account details</h2>
-        <dl className="mt-3 space-y-2 text-[12.5px]">
-          <div className="flex justify-between gap-3">
+        <dl className="mt-3 space-y-2.5 text-[12.5px]">
+          <div className="grid gap-0.5 sm:flex sm:justify-between sm:gap-3">
             <dt className="text-muted-foreground">Email</dt>
-            <dd className="text-navy">{user?.email}</dd>
+            <dd className="break-all text-navy">{user?.email}</dd>
           </div>
-          <div className="flex justify-between gap-3">
+          <div className="grid gap-0.5 sm:flex sm:justify-between sm:gap-3">
             <dt className="text-muted-foreground">Account type</dt>
             <dd className="text-navy">Unified buyer and seller account</dd>
           </div>
-          <div className="flex justify-between gap-3">
+          <div className="grid gap-0.5 sm:flex sm:justify-between sm:gap-3">
             <dt className="text-muted-foreground">Role</dt>
             <dd className="inline-flex items-center gap-1.5 capitalize text-navy">
               <ShieldCheck className="h-3.5 w-3.5 text-gold-600" /> {user?.role || "user"}

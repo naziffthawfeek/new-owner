@@ -67,7 +67,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <div className="-mx-1 mt-6 flex gap-1 overflow-x-auto border-b border-border pb-px">
+        <div className="mt-6 flex flex-wrap gap-1 border-b border-border pb-px">
           {TABS.map((item) => (
             <button
               key={item.key}

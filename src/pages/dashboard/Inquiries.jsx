@@ -56,7 +56,7 @@ export default function Inquiries() {
         Business-specific conversations. Only you and the other participant can read them.
       </p>
 
-      <div className="mt-6 flex gap-1 border-b border-border">
+      <div className="mt-6 flex flex-wrap gap-1 border-b border-border">
         {[
           { key: "received", label: "Received", count: received.length, unread: unreadReceived },
           { key: "sent", label: "Sent", count: sent.length, unread: 0 },
@@ -65,7 +65,7 @@ export default function Inquiries() {
             key={item.key}
             type="button"
             onClick={() => setTab(item.key)}
-            className={`relative px-4 py-2.5 text-[12.5px] font-medium transition ${
+            className={`relative px-3 py-2.5 text-[12.5px] font-medium transition sm:px-4 ${
               tab === item.key ? "text-navy" : "text-navy/50 hover:text-navy/75"
             }`}
           >

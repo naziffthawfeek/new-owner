@@ -183,7 +183,7 @@ export default function BusinessDetail() {
               ) : null}
             </div>
 
-            <h1 className="mt-3 font-display text-[28px] leading-tight text-navy sm:text-[34px]">
+            <h1 className="mt-3 break-words font-display text-[26px] leading-tight text-navy sm:text-[34px]">
               {listing.title}
             </h1>
 

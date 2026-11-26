@@ -118,7 +118,7 @@ export default function PublicProfile() {
               Published listings from this member.
             </p>
           </div>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[11px] text-muted-foreground">
+          <span className="inline-flex max-w-full items-start gap-1.5 rounded-full border border-border bg-card px-3 py-1 text-[11px] leading-relaxed text-muted-foreground sm:items-center">
             <Lock className="h-3 w-3" /> {contact.note}
           </span>
         </div>

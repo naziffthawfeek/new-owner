@@ -14,20 +14,26 @@ const ITEMS = [
   { label: "Account", to: "/dashboard/settings", icon: UserCog },
 ];
 
+const linkBase =
+  "flex items-center gap-2 rounded-lg border px-3 py-2.5 text-[12.5px] font-medium leading-snug transition lg:rounded-md lg:border-0 lg:text-[13px]";
+
+const linkIdle = "border-border bg-card text-navy/65 hover:bg-sand/80 hover:text-navy lg:bg-transparent";
+const linkActive = "border-navy bg-navy text-sand";
+
 export default function DashboardLayout() {
   const { user } = useAuth();
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
       <SiteHeader />
-      <div className="container-page flex-1 py-8 lg:py-12">
-        <div className="grid gap-8 lg:grid-cols-[220px_1fr] lg:gap-12">
-          <aside>
+      <div className="container-page flex-1 py-6 lg:py-12">
+        <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-12">
+          <aside className="min-w-0">
             <p className="hidden px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground lg:block">
               My account
             </p>
             <nav
-              className="-mx-1 flex gap-1 overflow-x-auto pb-1 lg:mx-0 lg:mt-3 lg:flex-col lg:overflow-visible lg:pb-0"
+              className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:mt-3 lg:flex lg:flex-col lg:gap-1"
               aria-label="Dashboard navigation"
             >
               {ITEMS.map((item) => (
@@ -35,16 +41,9 @@ export default function DashboardLayout() {
                   key={item.to}
                   to={item.to}
                   end={item.end}
-                  className={({ isActive }) =>
-                    cn(
-                      "flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] font-medium transition",
-                      isActive
-                        ? "bg-navy text-sand"
-                        : "text-navy/65 hover:bg-sand/80 hover:text-navy"
-                    )
-                  }
+                  className={({ isActive }) => cn(linkBase, isActive ? linkActive : linkIdle)}
                 >
-                  <item.icon className="h-4 w-4" strokeWidth={1.6} />
+                  <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
                   {item.label}
                 </NavLink>
               ))}
@@ -53,14 +52,14 @@ export default function DashboardLayout() {
                   to="/admin"
                   className={({ isActive }) =>
                     cn(
-                      "flex shrink-0 items-center gap-2.5 rounded-md px-3 py-2.5 text-[13px] font-medium transition",
+                      linkBase,
                       isActive
-                        ? "bg-navy text-sand"
-                        : "text-gold-600 hover:bg-gold-50"
+                        ? linkActive
+                        : "border-border bg-card text-gold-600 hover:bg-gold-50 lg:bg-transparent"
                     )
                   }
                 >
-                  <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
+                  <ShieldCheck className="h-4 w-4 shrink-0" strokeWidth={1.6} />
                   Admin console
                 </NavLink>
               ) : null}
