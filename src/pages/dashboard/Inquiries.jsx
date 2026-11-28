@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Inbox, Send, MessageSquare } from "lucide-react";
+import { Inbox, MessageSquare, Send } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
-import { INQUIRY_STATUS_META, timeAgo } from "@/lib/marketplace";
-import StatusBadge from "@/components/common/StatusBadge";
+import { timeAgo } from "@/lib/marketplace";
+import ProfileAvatar from "@/components/profile/ProfileAvatar";
 import EmptyState from "@/components/common/EmptyState";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
@@ -47,110 +47,126 @@ export default function Inquiries() {
 
   const active = tab === "received" ? received : sent;
   const unreadReceived = received.filter((item) => item.owner_unread).length;
+  const unreadSent = sent.filter((item) => item.buyer_unread).length;
+
+  const tabs = [
+    { key: "received", label: "Received", count: received.length, unread: unreadReceived },
+    { key: "sent", label: "Sent", count: sent.length, unread: unreadSent },
+  ];
 
   return (
     <div>
       <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Messages</p>
-      <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">Inquiries</h1>
+      <h1 className="mt-2 font-display text-[26px] leading-tight text-navy sm:text-[32px]">Chats</h1>
       <p className="mt-2 text-[13px] text-muted-foreground">
-        Business-specific conversations. Only you and the other participant can read them.
+        Private conversations with buyers and sellers. Only the two of you can read them.
       </p>
 
-      <div className="mt-6 flex flex-wrap gap-1 border-b border-border">
-        {[
-          { key: "received", label: "Received", count: received.length, unread: unreadReceived },
-          { key: "sent", label: "Sent", count: sent.length, unread: 0 },
-        ].map((item) => (
+      <div className="mt-5 inline-flex rounded-full border border-border bg-white/70 p-1">
+        {tabs.map((item) => (
           <button
             key={item.key}
             type="button"
             onClick={() => setTab(item.key)}
-            className={`relative px-3 py-2.5 text-[12.5px] font-medium transition sm:px-4 ${
-              tab === item.key ? "text-navy" : "text-navy/50 hover:text-navy/75"
+            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-[12.5px] font-medium transition sm:px-4 ${
+              tab === item.key ? "bg-navy text-sand" : "text-navy/55 hover:text-navy"
             }`}
           >
-            {item.label} <span className="text-navy/40">({item.count})</span>
+            {item.label}
+            <span className={tab === item.key ? "text-sand/60" : "text-navy/35"}>({item.count})</span>
             {item.unread ? (
-              <span className="ml-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-600 px-1 text-[10px] font-semibold text-white">
+              <span className="inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-gold-600 px-1 text-[10px] font-semibold text-white">
                 {item.unread}
               </span>
-            ) : null}
-            {tab === item.key ? (
-              <span className="absolute inset-x-0 -bottom-px h-0.5 bg-navy" />
             ) : null}
           </button>
         ))}
       </div>
 
-      <div className="mt-5 space-y-2">
+      <div className="mt-4 overflow-hidden rounded-xl border border-border bg-card">
         {loading ? (
-          [0, 1, 2].map((key) => <Skeleton key={key} className="h-20 w-full rounded-lg" />)
+          <div className="space-y-1 p-3">
+            {[0, 1, 2].map((key) => (
+              <Skeleton key={key} className="h-16 w-full rounded-lg" />
+            ))}
+          </div>
         ) : active.length === 0 ? (
-          <EmptyState
-            icon={tab === "received" ? Inbox : MessageSquare}
-            title={tab === "received" ? "No inquiries received yet" : "You have not contacted any sellers"}
-            description={
-              tab === "received"
-                ? "When a buyer contacts one of your published listings, the conversation will appear here."
-                : "Find a business you are interested in and send the owner a private inquiry."
-            }
-            action={
-              tab === "sent" ? (
-                <Button asChild>
-                  <Link to="/explore">Explore businesses</Link>
-                </Button>
-              ) : (
-                <Button asChild variant="outline">
-                  <Link to="/dashboard/listings">Manage my listings</Link>
-                </Button>
-              )
-            }
-          />
+          <div className="p-4">
+            <EmptyState
+              icon={tab === "received" ? Inbox : MessageSquare}
+              title={tab === "received" ? "No chats yet" : "You have not messaged any sellers"}
+              description={
+                tab === "received"
+                  ? "When a buyer messages one of your published listings, the chat will appear here."
+                  : "Find a business you are interested in and message the owner about its details."
+              }
+              action={
+                tab === "sent" ? (
+                  <Button asChild>
+                    <Link to="/explore">Explore businesses</Link>
+                  </Button>
+                ) : (
+                  <Button asChild variant="outline">
+                    <Link to="/dashboard/listings">Manage my listings</Link>
+                  </Button>
+                )
+              }
+            />
+          </div>
         ) : (
-          active.map((inquiry) => {
-            const unread = tab === "received" ? inquiry.owner_unread : inquiry.buyer_unread;
-            return (
-              <Link
-                key={inquiry.id}
-                to={`/dashboard/inquiries/${inquiry.id}`}
-                className="flex items-start justify-between gap-4 rounded-lg border border-border bg-card p-4 transition hover:border-navy/20 hover:bg-white"
-              >
-                <div className="flex min-w-0 gap-3">
-                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-sand text-navy/60">
-                    {tab === "received" ? (
-                      <Inbox className="h-4 w-4" strokeWidth={1.6} />
-                    ) : (
-                      <Send className="h-4 w-4" strokeWidth={1.6} />
-                    )}
-                  </span>
-                  <div className="min-w-0">
-                    <p className="truncate text-[13px] font-medium text-navy">
-                      {inquiry.subject || inquiry.listing_title}
+          <div className="divide-y divide-border">
+            {active.map((inquiry) => {
+              const unread = tab === "received" ? inquiry.owner_unread : inquiry.buyer_unread;
+              const name = tab === "received" ? inquiry.buyer_name || "Buyer" : inquiry.listing_title;
+              const context = tab === "received" ? inquiry.listing_title : "Business owner";
+              return (
+                <Link
+                  key={inquiry.id}
+                  to={`/dashboard/inquiries/${inquiry.id}`}
+                  className="flex items-start gap-3 px-3.5 py-3.5 transition hover:bg-sand/50 sm:px-4"
+                >
+                  <ProfileAvatar name={name} size="md" className="mt-0.5" />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className={`truncate text-[13.5px] text-navy ${unread ? "font-semibold" : "font-medium"}`}>
+                        {name}
+                      </p>
+                      <span className="shrink-0 text-[10.5px] text-muted-foreground">
+                        {timeAgo(inquiry.last_activity || inquiry.created_date)}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 truncate text-[10.5px] uppercase tracking-[0.1em] text-navy/40">
+                      {context}
+                      {inquiry.status === "closed" ? " · closed" : ""}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <p
+                        className={`line-clamp-1 min-w-0 flex-1 text-[12.5px] ${
+                          unread ? "text-navy/80" : "text-muted-foreground"
+                        }`}
+                      >
+                        {inquiry.last_message_preview || inquiry.message}
+                      </p>
                       {unread ? (
-                        <span className="ml-2 inline-block h-1.5 w-1.5 rounded-full bg-gold-600 align-middle" />
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-gold-600" aria-label="Unread" />
                       ) : null}
-                    </p>
-                    <p className="mt-0.5 truncate text-[11.5px] text-muted-foreground">
-                      {tab === "received"
-                        ? `From ${inquiry.buyer_name || "a buyer"}`
-                        : `About ${inquiry.listing_title}`}
-                    </p>
-                    <p className="mt-1.5 line-clamp-1 text-[12px] text-navy/60">
-                      {inquiry.last_message_preview || inquiry.message}
-                    </p>
+                    </div>
                   </div>
-                </div>
-                <div className="flex shrink-0 flex-col items-end gap-1.5">
-                  <StatusBadge meta={INQUIRY_STATUS_META[inquiry.status]} />
-                  <span className="text-[10.5px] text-muted-foreground">
-                    {timeAgo(inquiry.last_activity || inquiry.created_date)}
-                  </span>
-                </div>
-              </Link>
-            );
-          })
+                </Link>
+              );
+            })}
+          </div>
         )}
       </div>
+
+      <p className="mt-3 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+        {tab === "received" ? (
+          <Inbox className="h-3.5 w-3.5" strokeWidth={1.6} />
+        ) : (
+          <Send className="h-3.5 w-3.5" strokeWidth={1.6} />
+        )}
+        Chats are tied to a single listing. Do not share bank details or documents.
+      </p>
     </div>
   );
 }

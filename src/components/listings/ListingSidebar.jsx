@@ -33,7 +33,7 @@ export default function ListingSidebar({ listing, isOwner, onContact, onReport }
             </>
           ) : (
             <Button className="w-full gap-2" onClick={onContact}>
-              <MessageSquare className="h-4 w-4" /> Contact seller
+              <MessageSquare className="h-4 w-4" /> Message seller
             </Button>
           )}
           <SaveButton listing={listing} withLabel className="w-full" />

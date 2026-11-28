@@ -64,7 +64,7 @@ export default function Overview() {
     { label: "Published listings", value: published.length, icon: Building2, to: "/dashboard/listings" },
     { label: "In review", value: pending.length, icon: ClipboardCheck, to: "/dashboard/listings" },
     { label: "Saved businesses", value: state.savedCount, icon: Bookmark, to: "/dashboard/saved" },
-    { label: "Active inquiries", value: state.openInquiries, icon: MessageSquare, to: "/dashboard/inquiries" },
+    { label: "Active chats", value: state.openInquiries, icon: MessageSquare, to: "/dashboard/inquiries" },
   ];
 
   return (

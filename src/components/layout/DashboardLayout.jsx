@@ -9,7 +9,7 @@ const ITEMS = [
   { label: "Overview", to: "/dashboard", icon: LayoutDashboard, end: true },
   { label: "My listings", to: "/dashboard/listings", icon: Building2 },
   { label: "Saved businesses", to: "/dashboard/saved", icon: Bookmark },
-  { label: "Inquiries", to: "/dashboard/inquiries", icon: MessageSquare },
+  { label: "Messages", to: "/dashboard/inquiries", icon: MessageSquare },
   { label: "My profile", to: "/profile", icon: User },
   { label: "Account", to: "/dashboard/settings", icon: UserCog },
 ];

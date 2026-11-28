@@ -1,12 +1,14 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, Flag, Loader2, Send, CheckCircle2, RotateCcw, AlertTriangle } from "lucide-react";
+import { AlertTriangle, Flag, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useToast } from "@/components/ui/use-toast";
-import { INQUIRY_STATUS_META, REPORT_REASONS, formatDate, timeAgo } from "@/lib/marketplace";
-import StatusBadge from "@/components/common/StatusBadge";
+import { REPORT_REASONS, formatCompactLKR } from "@/lib/marketplace";
 import EmptyState from "@/components/common/EmptyState";
+import ChatHeader from "@/components/messages/ChatHeader";
+import ChatThread from "@/components/messages/ChatThread";
+import ChatComposer from "@/components/messages/ChatComposer";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -25,6 +27,7 @@ export default function InquiryDetail() {
   const { user } = useAuth();
   const { toast } = useToast();
   const [inquiry, setInquiry] = useState(null);
+  const [listing, setListing] = useState(null);
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [reply, setReply] = useState("");
@@ -33,7 +36,6 @@ export default function InquiryDetail() {
   const [reportOpen, setReportOpen] = useState(false);
   const [reportDetails, setReportDetails] = useState("");
   const [reporting, setReporting] = useState(false);
-  const endRef = useRef(null);
 
   const load = async () => {
     try {
@@ -43,11 +45,19 @@ export default function InquiryDetail() {
         return;
       }
       setInquiry(record);
+
       const page = await base44.entities.Message.filter(
         { inquiry_id: id },
         { sort: "created_date", limit: 200 }
       );
       setMessages(page?.items || []);
+
+      try {
+        const listingRecord = await base44.entities.BusinessListing.get(record.listing_id);
+        setListing(listingRecord || null);
+      } catch {
+        setListing(null);
+      }
 
       const isOwner = record.listing_owner_id === user.id;
       if (isOwner && record.owner_unread) {
@@ -71,14 +81,24 @@ export default function InquiryDetail() {
   }, [id, user?.id]);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, [messages.length]);
+    if (!id) return undefined;
+    const unsubscribe = base44.entities.Message.subscribe((event) => {
+      const record = event?.data;
+      if (!record || record.inquiry_id !== id || event.type === "delete") return;
+      setMessages((previous) =>
+        previous.some((item) => item.id === record.id)
+          ? previous
+          : [...previous, record]
+      );
+    });
+    return unsubscribe;
+  }, [id]);
 
   const isOwner = inquiry && user?.id === inquiry.listing_owner_id;
 
   const sendReply = async (event) => {
     event.preventDefault();
-    if (reply.trim().length < 2) {
+    if (reply.trim().length < 1) {
       setError("Write a message before sending.");
       return;
     }
@@ -97,7 +117,7 @@ export default function InquiryDetail() {
       });
 
       await base44.entities.Inquiry.update(inquiry.id, {
-        status: inquiry.status === "closed" ? "responded" : "responded",
+        status: "responded",
         last_activity: new Date().toISOString(),
         last_message_preview: body.slice(0, 140),
         owner_unread: isOwner ? false : true,
@@ -107,8 +127,8 @@ export default function InquiryDetail() {
       const recipient = isOwner ? inquiry.buyer_id : inquiry.listing_owner_id;
       await base44.entities.Notification.create({
         user_id: recipient,
-        title: "New reply on an inquiry",
-        body: `${user.display_name || user.full_name || "A user"} replied about ${inquiry.listing_title}.`,
+        title: "New message",
+        body: `${user.display_name || user.full_name || "A user"} sent a message about ${inquiry.listing_title}.`,
         link: `/dashboard/inquiries/${inquiry.id}`,
         type: "message",
         read: false,
@@ -118,7 +138,7 @@ export default function InquiryDetail() {
       await load();
     } catch (err) {
       console.error(err);
-      setError("Your reply could not be sent. Please try again.");
+      setError("Your message could not be sent. Please try again.");
     } finally {
       setSending(false);
     }
@@ -128,7 +148,7 @@ export default function InquiryDetail() {
     try {
       await base44.entities.Inquiry.update(inquiry.id, { status });
       setInquiry({ ...inquiry, status });
-      toast({ title: status === "closed" ? "Conversation closed" : "Conversation reopened" });
+      toast({ title: status === "closed" ? "Chat closed" : "Chat reopened" });
     } catch (err) {
       console.error(err);
       toast({ title: "Could not update the conversation", variant: "destructive" });
@@ -144,7 +164,7 @@ export default function InquiryDetail() {
         reporter_id: user.id,
         reporter_email: user.email,
         reason: REPORT_REASONS[4],
-        details: reportDetails.trim() || "Reported from an inquiry conversation.",
+        details: reportDetails.trim() || "Reported from a conversation.",
         status: "open",
       });
       toast({ title: "Report submitted", description: "Our moderation team will review it." });
@@ -162,7 +182,7 @@ export default function InquiryDetail() {
     return (
       <div className="space-y-4">
         <Skeleton className="h-6 w-56" />
-        <Skeleton className="h-96 w-full rounded-lg" />
+        <Skeleton className="h-[520px] w-full rounded-xl" />
       </div>
     );
   }
@@ -175,116 +195,81 @@ export default function InquiryDetail() {
         description="This conversation does not exist, or your account is not a participant in it."
         action={
           <Button asChild>
-            <Link to="/dashboard/inquiries">Back to inquiries</Link>
+            <Link to="/dashboard/inquiries">Back to messages</Link>
           </Button>
         }
       />
     );
   }
 
+  const thread = messages.length
+    ? messages
+    : [
+        {
+          id: "initial",
+          body: inquiry.message,
+          sender_id: inquiry.buyer_id,
+          sender_name: inquiry.buyer_name,
+          created_date: inquiry.created_date,
+        },
+      ];
+
+  const counterpart = isOwner
+    ? inquiry.buyer_name || "Buyer"
+    : listing?.business_name || inquiry.listing_title;
+  const subtitle = isOwner
+    ? inquiry.listing_title
+    : [listing ? formatCompactLKR(listing.asking_price) : null, listing?.district || listing?.location]
+        .filter(Boolean)
+        .join(" · ") || "Private conversation about this business";
+
   return (
     <div>
-      <Link
-        to="/dashboard/inquiries"
-        className="inline-flex items-center gap-1.5 text-[11.5px] font-medium text-navy/60 hover:text-navy"
-      >
-        <ArrowLeft className="h-3.5 w-3.5" /> All inquiries
-      </Link>
-
-      <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
+      <div className="mb-3 hidden items-center justify-between gap-3 sm:flex">
         <div className="min-w-0">
-          <div className="flex flex-wrap items-center gap-2">
-            <StatusBadge meta={INQUIRY_STATUS_META[inquiry.status]} />
-            <span className="text-[11px] text-muted-foreground">
-              {isOwner ? `From ${inquiry.buyer_name || "a buyer"}` : "You are the buyer"}
-            </span>
-          </div>
-          <h1 className="mt-2 font-display text-[22px] leading-tight text-navy sm:text-[26px]">
-            {inquiry.subject || inquiry.listing_title}
-          </h1>
-          <p className="mt-1.5 text-[12px] text-muted-foreground">
-            About{" "}
+          <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Messages</p>
+          <p className="mt-1 truncate text-[12px] text-muted-foreground">
+            Private chat with the {isOwner ? "buyer" : "listing owner"} about{" "}
             <Link to={`/business/${inquiry.listing_id}`} className="text-navy underline underline-offset-4">
               {inquiry.listing_title}
-            </Link>{" "}
-            · Started {formatDate(inquiry.created_date)}
+            </Link>
           </p>
         </div>
-        <div className="flex items-center gap-2">
-          {inquiry.status === "closed" ? (
-            <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setStatus("responded")}>
-              <RotateCcw className="h-3.5 w-3.5" /> Reopen
-            </Button>
-          ) : (
-            <Button variant="outline" size="sm" className="gap-1.5" onClick={() => setStatus("closed")}>
-              <CheckCircle2 className="h-3.5 w-3.5" /> Close
-            </Button>
-          )}
-          <Button variant="ghost" size="sm" className="gap-1.5 text-navy/60" onClick={() => setReportOpen(true)}>
-            <Flag className="h-3.5 w-3.5" /> Report
-          </Button>
-        </div>
+        <p className="shrink-0 text-[11px] text-muted-foreground">
+          Do not share bank details or documents here.
+        </p>
       </div>
 
-      <div className="mt-6 rounded-lg border border-border bg-card">
-        <div className="max-h-[480px] space-y-4 overflow-y-auto p-5">
-          {messages.map((message) => {
-            const mine = message.sender_id === user.id;
-            return (
-              <div key={message.id} className={`flex ${mine ? "justify-end" : "justify-start"}`}>
-                <div className={`max-w-[85%] min-w-0 sm:max-w-[70%]`}>
-                  <div
-                    className={`whitespace-pre-wrap break-words rounded-lg px-4 py-3 text-[13px] leading-relaxed ${
-                      mine
-                        ? "rounded-br-sm bg-navy text-sand/90"
-                        : "rounded-bl-sm border border-border bg-sand/50 text-navy/80"
-                    }`}
-                  >
-                    {message.body}
-                  </div>
-                  <p className={`mt-1 text-[10.5px] text-muted-foreground ${mine ? "text-right" : ""}`}>
-                    {mine ? "You" : message.sender_name || (isOwner ? inquiry.buyer_name : "Seller")} ·{" "}
-                    {timeAgo(message.created_date)}
-                  </p>
-                </div>
-              </div>
-            );
-          })}
-          <div ref={endRef} />
-        </div>
-
-        {inquiry.status === "closed" ? (
-          <div className="border-t border-border bg-sand/40 px-5 py-4 text-center text-[12px] text-muted-foreground">
-            This conversation is closed. Reopen it to send another message.
-          </div>
-        ) : (
-          <form onSubmit={sendReply} className="border-t border-border p-4">
-            <Label htmlFor="reply" className="sr-only">
-              Reply
-            </Label>
-            <Textarea
-              id="reply"
-              value={reply}
-              onChange={(event) => {
-                setReply(event.target.value);
-                if (error) setError("");
-              }}
-              rows={3}
-              maxLength={3000}
-              placeholder={isOwner ? "Reply to this buyer…" : "Write to the listing owner…"}
-              className="resize-none text-[13px]"
-            />
-            <div className="mt-2 flex items-center justify-between gap-3">
-              <span className="text-[11px] text-muted-foreground">
-                {error ? <span className="text-rose-700">{error}</span> : "Keep personal documents off the platform."}
-              </span>
-              <Button type="submit" size="sm" disabled={sending} className="gap-1.5">
-                {sending ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
-                Send reply
-              </Button>
-            </div>
-          </form>
-        )}
+      <div className="flex h-[calc(100dvh-13rem)] min-h-[430px] flex-col overflow-hidden rounded-xl border border-border bg-card sm:h-[620px]">
+        <ChatHeader
+          photo={isOwner ? null : listing?.photos?.[0]}
+          name={counterpart}
+          subtitle={subtitle}
+          status={inquiry.status}
+          listingId={inquiry.listing_id}
+          onClose={() => setStatus("closed")}
+          onReopen={() => setStatus("responded")}
+          onReport={() => setReportOpen(true)}
+        />
+        <ChatThread
+          messages={thread}
+          userId={user?.id}
+          listing={listing}
+          inquiry={inquiry}
+        />
+        <ChatComposer
+          value={reply}
+          onChange={(value) => {
+            setReply(value);
+            if (error) setError("");
+          }}
+          onSubmit={sendReply}
+          sending={sending}
+          disabled={inquiry.status === "closed"}
+          disabledNote="This chat is closed. Reopen it from the menu above to send another message."
+          placeholder={isOwner ? "Reply to this buyer" : "Message the seller about this business"}
+          error={error}
+        />
       </div>
 
       <Dialog open={reportOpen} onOpenChange={setReportOpen}>
