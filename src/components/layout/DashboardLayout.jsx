@@ -1,17 +1,13 @@
 import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { LayoutDashboard, Building2, Bookmark, MessageSquare, UserCog, User, ShieldCheck } from "lucide-react";
+import { Home, LogOut, ShieldCheck, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import SiteHeader from "@/components/layout/SiteHeader";
 
 const ITEMS = [
-  { label: "Overview", to: "/dashboard", icon: LayoutDashboard, end: true },
-  { label: "My listings", to: "/dashboard/listings", icon: Building2 },
-  { label: "Saved businesses", to: "/dashboard/saved", icon: Bookmark },
-  { label: "Messages", to: "/dashboard/inquiries", icon: MessageSquare },
+  { label: "Home", to: "/", icon: Home, end: true },
   { label: "My profile", to: "/profile", icon: User },
-  { label: "Account", to: "/dashboard/settings", icon: UserCog },
 ];
 
 const linkBase =
@@ -21,7 +17,7 @@ const linkIdle = "border-border bg-card text-navy/65 hover:bg-sand/80 hover:text
 const linkActive = "border-navy bg-navy text-sand";
 
 export default function DashboardLayout() {
-  const { user } = useAuth();
+  const { user, logout } = useAuth();
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -29,11 +25,8 @@ export default function DashboardLayout() {
       <div className="container-page flex-1 py-6 lg:py-12">
         <div className="grid gap-6 lg:grid-cols-[220px_1fr] lg:gap-12">
           <aside className="min-w-0">
-            <p className="hidden px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground lg:block">
-              My account
-            </p>
             <nav
-              className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:mt-3 lg:flex lg:flex-col lg:gap-1"
+              className="grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:flex lg:flex-col lg:gap-1"
               aria-label="Dashboard navigation"
             >
               {ITEMS.map((item) => (
@@ -63,6 +56,14 @@ export default function DashboardLayout() {
                   Admin console
                 </NavLink>
               ) : null}
+              <button
+                type="button"
+                onClick={() => logout()}
+                className={cn(linkBase, linkIdle, "hidden lg:flex")}
+              >
+                <LogOut className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                Sign out
+              </button>
             </nav>
           </aside>
 

@@ -1,11 +1,11 @@
 import React, { useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
-import { LogOut, Menu, Plus } from "lucide-react";
+import { LogOut, Menu, Plus, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import Wordmark from "@/components/brand/Wordmark";
 import NotificationBell from "@/components/layout/NotificationBell";
-import UserMenu, { ACCOUNT_LINKS } from "@/components/profile/UserMenu";
+import MessagesButton from "@/components/layout/MessagesButton";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const NAV = [
@@ -55,7 +55,7 @@ export default function SiteHeader() {
               <div className="hidden sm:block">
                 <NotificationBell />
               </div>
-              <UserMenu />
+              <MessagesButton />
               <Link
                 to="/list-business"
                 className="ml-1 hidden items-center gap-1.5 rounded-md bg-navy px-4 py-2.5 text-[13px] font-medium text-sand transition hover:bg-navy-800 sm:inline-flex"
@@ -123,27 +123,19 @@ export default function SiteHeader() {
                   ))}
 
                   {isAuthenticated ? (
-                    <>
-                      <p className="mt-4 px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
-                        My account
-                      </p>
-                      {ACCOUNT_LINKS.map((item) => (
-                        <Link
-                          key={item.to}
-                          to={item.to}
-                          onClick={close}
-                          className={cn(
-                            drawerLink,
-                            isActive(item.to)
-                              ? "bg-sand text-navy"
-                              : "text-navy/70 hover:bg-sand/60 hover:text-navy"
-                          )}
-                        >
-                          <item.icon className="h-4 w-4 shrink-0" strokeWidth={1.6} />
-                          {item.label}
-                        </Link>
-                      ))}
-                    </>
+                    <Link
+                      to="/profile"
+                      onClick={close}
+                      className={cn(
+                        drawerLink,
+                        isActive("/profile")
+                          ? "bg-sand text-navy"
+                          : "text-navy/70 hover:bg-sand/60 hover:text-navy"
+                      )}
+                    >
+                      <User className="h-4 w-4 shrink-0" strokeWidth={1.6} />
+                      My profile
+                    </Link>
                   ) : (
                     <>
                       <p className="mt-4 px-3 text-[10px] font-medium uppercase tracking-[0.2em] text-muted-foreground">
