@@ -19,11 +19,14 @@ import Help from '@/pages/Help';
 import Privacy from '@/pages/Privacy';
 import Terms from '@/pages/Terms';
 import ListBusiness from '@/pages/ListBusiness';
+import ListInvestment from '@/pages/ListInvestment';
+import InvestmentDetail from '@/pages/InvestmentDetail';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
 import Overview from '@/pages/dashboard/Overview';
 import MyListings from '@/pages/dashboard/MyListings';
 import SavedBusinesses from '@/pages/dashboard/SavedBusinesses';
 import Inquiries from '@/pages/dashboard/Inquiries';
+import Investments from '@/pages/dashboard/Investments';
 import InquiryDetail from '@/pages/dashboard/InquiryDetail';
 import AccountSettings from '@/pages/dashboard/AccountSettings';
 import Profile from '@/pages/Profile';
@@ -78,11 +81,14 @@ const AuthenticatedApp = () => {
           <Route path="/terms" element={<Terms />} />
           <Route path="/u/:username" element={<PublicProfile />} />
           <Route path="/list-business" element={<ListBusiness />} />
+          <Route path="/list-investment" element={<ListInvestment />} />
+          <Route path="/investments/:id" element={<InvestmentDetail />} />
         </Route>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Overview />} />
           <Route path="/dashboard/listings" element={<MyListings />} />
           <Route path="/dashboard/saved" element={<SavedBusinesses />} />
+          <Route path="/dashboard/investments" element={<Investments />} />
           <Route path="/dashboard/inquiries" element={<Inquiries />} />
           <Route path="/dashboard/inquiries/:id" element={<InquiryDetail />} />
           <Route path="/dashboard/settings" element={<AccountSettings />} />

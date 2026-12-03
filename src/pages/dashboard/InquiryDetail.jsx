@@ -53,7 +53,10 @@ export default function InquiryDetail() {
       setMessages(page?.items || []);
 
       try {
-        const listingRecord = await base44.entities.BusinessListing.get(record.listing_id);
+        const listingRecord =
+          record.kind === "investment"
+            ? await base44.entities.InvestmentOpportunity.get(record.listing_id)
+            : await base44.entities.BusinessListing.get(record.listing_id);
         setListing(listingRecord || null);
       } catch {
         setListing(null);
@@ -219,7 +222,10 @@ export default function InquiryDetail() {
     : listing?.business_name || inquiry.listing_title;
   const subtitle = isOwner
     ? inquiry.listing_title
-    : [listing ? formatCompactLKR(listing.asking_price) : null, listing?.district || listing?.location]
+    : [
+        listing ? formatCompactLKR(listing.asking_price ?? listing.investment_required) : null,
+        listing?.district || listing?.location,
+      ]
         .filter(Boolean)
         .join(" · ") || "Private conversation about this business";
 
@@ -230,7 +236,14 @@ export default function InquiryDetail() {
           <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">Messages</p>
           <p className="mt-1 truncate text-[12px] text-muted-foreground">
             Private chat with the {isOwner ? "buyer" : "listing owner"} about{" "}
-            <Link to={`/business/${inquiry.listing_id}`} className="text-navy underline underline-offset-4">
+            <Link
+              to={
+                inquiry.kind === "investment"
+                  ? `/investments/${inquiry.listing_id}`
+                  : `/business/${inquiry.listing_id}`
+              }
+              className="text-navy underline underline-offset-4"
+            >
               {inquiry.listing_title}
             </Link>
           </p>

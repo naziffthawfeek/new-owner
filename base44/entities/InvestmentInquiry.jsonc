@@ -1,0 +1,109 @@
+{
+  "name": "InvestmentInquiry",
+  "type": "object",
+  "properties": {
+    "investment_id": {
+      "type": "string"
+    },
+    "investment_title": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "investor_id": {
+      "type": "string"
+    },
+    "investor_name": {
+      "type": "string"
+    },
+    "investor_email": {
+      "type": "string"
+    },
+    "proposed_amount": {
+      "type": "number"
+    },
+    "interest": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "contact_preference": {
+      "type": "string",
+      "enum": [
+        "platform",
+        "email",
+        "phone"
+      ],
+      "default": "platform"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "viewed",
+        "in_discussion",
+        "accepted",
+        "declined",
+        "closed"
+      ],
+      "default": "pending"
+    },
+    "owner_notes": {
+      "type": "string"
+    },
+    "chat_inquiry_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "investment_id",
+    "owner_id",
+    "investor_id",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.investor_id": "{{user.id}}"
+        },
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "data.investor_id": "{{user.id}}"
+        },
+        {
+          "data.owner_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

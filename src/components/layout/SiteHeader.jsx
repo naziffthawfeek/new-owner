@@ -10,6 +10,7 @@ import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/co
 
 const NAV = [
   { label: "Explore", to: "/explore" },
+  { label: "Investments", to: "/explore?type=investment" },
   { label: "Categories", to: "/categories" },
   { label: "How it works", to: "/how-it-works" },
   { label: "About", to: "/about" },

@@ -26,6 +26,7 @@ export default function ChatThread({ messages, userId, listing, inquiry }) {
         listing={listing}
         title={inquiry?.listing_title}
         listingId={inquiry?.listing_id}
+        kind={inquiry?.kind}
       />
 
       {groups.map((group) => (

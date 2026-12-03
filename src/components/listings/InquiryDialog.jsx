@@ -23,7 +23,7 @@ const WALLPAPER = {
   backgroundSize: "16px 16px",
 };
 
-export default function InquiryDialog({ listing, open, onOpenChange }) {
+export default function InquiryDialog({ listing, open, onOpenChange, kind = "business" }) {
   const { user } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
@@ -50,6 +50,7 @@ export default function InquiryDialog({ listing, open, onOpenChange }) {
       const inquiry = await base44.entities.Inquiry.create({
         listing_id: listing.id,
         listing_title: listing.title,
+        kind,
         listing_owner_id: listing.created_by_id,
         buyer_id: user.id,
         buyer_name: senderName,

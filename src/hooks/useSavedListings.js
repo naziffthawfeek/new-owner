@@ -21,8 +21,10 @@ export function useSavedListings() {
   const savedIds = new Set(saved.map((s) => s.listing_id));
 
   const toggle = useMutation({
-    mutationFn: async (listing) => {
-      const existing = saved.find((s) => s.listing_id === listing.id);
+    mutationFn: async ({ listing, kind }) => {
+      const existing = saved.find(
+        (s) => s.listing_id === listing.id && (s.kind || "business") === kind
+      );
       if (existing) {
         await base44.entities.SavedListing.delete(existing.id);
         return { saved: false };
@@ -31,6 +33,7 @@ export function useSavedListings() {
         listing_id: listing.id,
         listing_title: listing.title,
         user_id: user.id,
+        kind,
       });
       return { saved: true };
     },
@@ -44,7 +47,7 @@ export function useSavedListings() {
     savedIds,
     isLoading,
     isSaved: (id) => savedIds.has(id),
-    toggle: (listing) => toggle.mutateAsync(listing),
+    toggle: (listing, kind = "business") => toggle.mutateAsync({ listing, kind }),
     isToggling: toggle.isPending,
   };
 }

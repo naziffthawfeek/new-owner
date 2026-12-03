@@ -13,6 +13,14 @@
     },
     "user_id": {
       "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "business",
+        "investment"
+      ],
+      "default": "business"
     }
   },
   "required": [

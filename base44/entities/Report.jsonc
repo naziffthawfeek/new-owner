@@ -8,6 +8,14 @@
     "listing_title": {
       "type": "string"
     },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "business",
+        "investment"
+      ],
+      "default": "business"
+    },
     "reporter_id": {
       "type": "string"
     },

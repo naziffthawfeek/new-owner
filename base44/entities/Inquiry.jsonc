@@ -8,6 +8,14 @@
     "listing_title": {
       "type": "string"
     },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "business",
+        "investment"
+      ],
+      "default": "business"
+    },
     "listing_owner_id": {
       "type": "string"
     },

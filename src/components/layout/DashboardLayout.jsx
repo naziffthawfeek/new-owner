@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, Outlet } from "react-router-dom";
-import { Home, LogOut, ShieldCheck, User } from "lucide-react";
+import { Home, LogOut, ShieldCheck, TrendingUp, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import SiteHeader from "@/components/layout/SiteHeader";
@@ -8,6 +8,7 @@ import SiteHeader from "@/components/layout/SiteHeader";
 const ITEMS = [
   { label: "Home", to: "/", icon: Home, end: true },
   { label: "My profile", to: "/profile", icon: User },
+  { label: "Investments", to: "/dashboard/investments", icon: TrendingUp },
 ];
 
 const linkBase =

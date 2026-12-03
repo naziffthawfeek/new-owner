@@ -66,7 +66,11 @@ export default function ReportsQueue() {
           <p className="mt-1.5 text-[13.5px] font-medium text-navy">{report.reason}</p>
           {report.listing_id ? (
             <Link
-              to={`/business/${report.listing_id}`}
+              to={
+                report.kind === "investment"
+                  ? `/investments/${report.listing_id}`
+                  : `/business/${report.listing_id}`
+              }
               target="_blank"
               className="mt-1 inline-block text-[11.5px] text-navy underline underline-offset-4"
             >

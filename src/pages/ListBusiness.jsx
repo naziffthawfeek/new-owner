@@ -317,6 +317,15 @@ export default function ListBusiness() {
         ) : null}
       </div>
 
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-gold-100 bg-gold-50/60 px-4 py-3">
+        <p className="text-[12.5px] leading-relaxed text-navy/80">
+          Raising capital instead of selling? Create an investment opportunity instead.
+        </p>
+        <Button variant="outline" asChild className="shrink-0">
+          <Link to="/list-investment">Create investment opportunity</Link>
+        </Button>
+      </div>
+
       {moderationReason ? (
         <div className="mt-5 rounded-md border border-rose-200 bg-rose-50 p-4">
           <p className="flex items-center gap-2 text-[12.5px] font-medium text-rose-900">

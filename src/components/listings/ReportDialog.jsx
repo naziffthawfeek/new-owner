@@ -16,7 +16,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 
-export default function ReportDialog({ listing, open, onOpenChange }) {
+export default function ReportDialog({ listing, open, onOpenChange, kind = "business" }) {
   const { user, isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [reason, setReason] = useState(REPORT_REASONS[0]);
@@ -36,6 +36,7 @@ export default function ReportDialog({ listing, open, onOpenChange }) {
       await base44.entities.Report.create({
         listing_id: listing.id,
         listing_title: listing.title,
+        kind,
         reporter_id: user.id,
         reporter_email: user.email,
         reason,
