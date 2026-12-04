@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { SlidersHorizontal, SearchX, Loader2 } from "lucide-react";
+import { SearchX, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import {
   EMPTY_FILTERS,
@@ -12,12 +12,13 @@ import {
 import ListingCard from "@/components/listings/ListingCard";
 import FilterPanel from "@/components/listings/FilterPanel";
 import ExploreTabs from "@/components/explore/ExploreTabs";
+import FilterBar from "@/components/explore/FilterBar";
 import InvestmentResults from "@/components/explore/InvestmentResults";
 import AllOpportunities from "@/components/explore/AllOpportunities";
 import EmptyState from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 const PAGE_SIZE = 9;
 
@@ -194,25 +195,6 @@ export default function Explore() {
               ))}
             </select>
 
-            <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-              <SheetTrigger asChild>
-                <Button variant="outline" className="gap-2 text-[12.5px] lg:hidden">
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
-                  Filters{activeCount ? ` (${activeCount})` : ""}
-                </Button>
-              </SheetTrigger>
-              <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-sm">
-                <SheetHeader>
-                  <SheetTitle className="font-display text-lg text-navy">Refine results</SheetTitle>
-                </SheetHeader>
-                <div className="mt-5">
-                  <FilterPanel filters={filters} update={update} onReset={reset} activeCount={activeCount} />
-                  <Button className="mt-4 w-full" onClick={() => setSheetOpen(false)}>
-                    Show results
-                  </Button>
-                </div>
-              </SheetContent>
-            </Sheet>
           </div>
         ) : (
           <Button asChild variant="outline" className="w-full gap-1.5 sm:w-auto">
@@ -230,14 +212,33 @@ export default function Explore() {
       {type === "all" ? <AllOpportunities onSelect={setType} /> : null}
 
       {type === "business" ? (
-        <div className="mt-8 flex gap-10">
-          <aside className="hidden w-60 shrink-0 lg:block">
-            <div className="sticky top-24 rounded-lg border border-border bg-card p-5">
-              <FilterPanel filters={filters} update={update} onReset={reset} activeCount={activeCount} />
-            </div>
-          </aside>
+        <>
+          <FilterBar
+            filters={filters}
+            update={update}
+            onOpenMore={() => setSheetOpen(true)}
+            searchPlaceholder="Search businesses, cities, or sectors..."
+            categoryPlaceholder="All categories"
+          />
 
-          <div className="min-w-0 flex-1">
+          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+            <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-sm">
+              <SheetHeader>
+                <SheetTitle className="font-display text-lg text-navy">Refine results</SheetTitle>
+                <SheetDescription className="text-[12.5px] leading-relaxed text-muted-foreground">
+                  Narrow your search by price, location and verification.
+                </SheetDescription>
+              </SheetHeader>
+              <div className="mt-5">
+                <FilterPanel filters={filters} update={update} onReset={reset} activeCount={activeCount} />
+                <Button className="mt-4 w-full" onClick={() => setSheetOpen(false)}>
+                  Show results
+                </Button>
+              </div>
+            </SheetContent>
+          </Sheet>
+
+          <div className="mt-6 min-w-0">
             {loading ? (
               <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 {[0, 1, 2, 3, 4, 5].map((key) => (
@@ -293,7 +294,7 @@ export default function Explore() {
               </>
             )}
           </div>
-        </div>
+        </>
       ) : null}
     </div>
   );

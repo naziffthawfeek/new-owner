@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Loader2, SearchX, SlidersHorizontal } from "lucide-react";
+import { Loader2, SearchX } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import {
   EMPTY_INVESTMENT_FILTERS,
@@ -11,10 +11,11 @@ import {
 } from "@/lib/investments";
 import InvestmentCard from "@/components/investments/InvestmentCard";
 import InvestmentFilters from "@/components/investments/InvestmentFilters";
+import FilterBar from "@/components/explore/FilterBar";
 import EmptyState from "@/components/common/EmptyState";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 
 const PAGE_SIZE = 9;
 
@@ -111,7 +112,15 @@ export default function InvestmentResults() {
 
   return (
     <div className="mt-8">
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <FilterBar
+        filters={filters}
+        update={update}
+        onOpenMore={() => setSheetOpen(true)}
+        searchPlaceholder="Search opportunities, industries, or cities..."
+        categoryPlaceholder="All industries"
+      />
+
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted-foreground">
           {total === null
             ? "Businesses raising capital across Sri Lanka."
@@ -134,46 +143,32 @@ export default function InvestmentResults() {
             ))}
           </select>
 
-          <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-            <SheetTrigger asChild>
-              <Button variant="outline" className="gap-2 text-[12.5px] lg:hidden">
-                <SlidersHorizontal className="h-3.5 w-3.5" />
-                Filters{activeCount ? ` (${activeCount})` : ""}
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-sm">
-              <SheetHeader>
-                <SheetTitle className="font-display text-lg text-navy">Refine opportunities</SheetTitle>
-              </SheetHeader>
-              <div className="mt-5">
-                <InvestmentFilters
-                  filters={filters}
-                  update={update}
-                  onReset={reset}
-                  activeCount={activeCount}
-                />
-                <Button className="mt-4 w-full" onClick={() => setSheetOpen(false)}>
-                  Show results
-                </Button>
-              </div>
-            </SheetContent>
-          </Sheet>
         </div>
       </div>
 
-      <div className="mt-6 flex gap-10">
-        <aside className="hidden w-60 shrink-0 lg:block">
-          <div className="sticky top-24 rounded-lg border border-border bg-card p-5">
+      <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+        <SheetContent side="right" className="w-full overflow-y-auto sm:max-w-sm">
+          <SheetHeader>
+            <SheetTitle className="font-display text-lg text-navy">Refine opportunities</SheetTitle>
+            <SheetDescription className="text-[12.5px] leading-relaxed text-muted-foreground">
+              Narrow your search by amount, industry and funding structure.
+            </SheetDescription>
+          </SheetHeader>
+          <div className="mt-5">
             <InvestmentFilters
               filters={filters}
               update={update}
               onReset={reset}
               activeCount={activeCount}
             />
+            <Button className="mt-4 w-full" onClick={() => setSheetOpen(false)}>
+              Show results
+            </Button>
           </div>
-        </aside>
+        </SheetContent>
+      </Sheet>
 
-        <div className="min-w-0 flex-1">
+      <div className="mt-6 min-w-0">
           {loading ? (
             <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
               {[0, 1, 2, 3, 4, 5].map((key) => (
@@ -228,7 +223,6 @@ export default function InvestmentResults() {
               ) : null}
             </>
           )}
-        </div>
       </div>
     </div>
   );
