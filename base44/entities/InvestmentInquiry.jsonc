@@ -83,7 +83,7 @@
       ]
     },
     "create": {
-      "created_by_id": "{{user.id}}"
+      "data.investor_id": "{{user.id}}"
     },
     "update": {
       "$or": [

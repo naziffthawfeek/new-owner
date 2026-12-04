@@ -16,7 +16,6 @@ import { useAuth } from "@/lib/AuthContext";
 import { formatLKR, formatDate, timeAgo, CATEGORIES } from "@/lib/marketplace";
 import {
   INVESTMENT_STATUS_META,
-  documentTypeLabel,
   operatingStatusLabel,
   purposeLabel,
   structureLabel,
@@ -59,7 +58,6 @@ export default function InvestmentDetail() {
   const [state, setState] = useState("loading");
   const [related, setRelated] = useState([]);
   const [ownerProfile, setOwnerProfile] = useState(null);
-  const [documents, setDocuments] = useState([]);
   const [inquiryOpen, setInquiryOpen] = useState(false);
   const [messageOpen, setMessageOpen] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
@@ -109,32 +107,6 @@ export default function InvestmentDetail() {
   }, [state]);
 
   const isOwner = isAuthenticated && investment && user?.id === investment.created_by_id;
-  const canSeeDocuments = isOwner || user?.role === "admin";
-
-  useEffect(() => {
-    if (!investment || !canSeeDocuments) {
-      setDocuments([]);
-      return;
-    }
-    base44.entities.InvestmentDocument.filter(
-      { investment_id: investment.id },
-      { sort: "-created_date", limit: 20 }
-    )
-      .then((page) => setDocuments(page?.items || []))
-      .catch((error) => console.error(error));
-  }, [investment?.id, canSeeDocuments]);
-
-  const openDocument = async (doc) => {
-    try {
-      const result = await base44.integrations.Core.CreateFileSignedUrl({
-        file_uri: doc.file_uri,
-        expires_in: 300,
-      });
-      if (result?.signed_url) window.open(result.signed_url, "_blank", "noopener");
-    } catch (error) {
-      console.error(error);
-    }
-  };
 
   if (state === "loading") {
     return (
@@ -320,44 +292,18 @@ export default function InvestmentDetail() {
 
           <section className="mt-9 border-t border-border pt-8">
             <h2 className="font-display text-[20px] text-navy">Supporting information</h2>
-            {canSeeDocuments && documents.length ? (
-              <ul className="mt-3 space-y-2">
-                {documents.map((doc) => (
-                  <li
-                    key={doc.id}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-card px-3.5 py-3"
-                  >
-                    <div className="min-w-0">
-                      <p className="truncate text-[13px] font-medium text-navy">{doc.name}</p>
-                      <p className="mt-0.5 text-[11px] text-muted-foreground">
-                        {documentTypeLabel(doc.doc_type) || "Document"} · stored privately
-                      </p>
-                    </div>
-                    <Button size="sm" variant="outline" onClick={() => openDocument(doc)}>
-                      Open securely
-                    </Button>
-                  </li>
-                ))}
-              </ul>
-            ) : canSeeDocuments ? (
-              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                No supporting documents have been uploaded for this opportunity.
-              </p>
-            ) : (
-              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
-                Supporting documents such as registration records and financial statements are held
-                privately. They are never published on the listing. Ask the owner to share them through
-                your conversation, and verify everything independently.
-              </p>
-            )}
             {investment.photos?.length ? (
-              <div className="mt-5">
+              <div className="mt-3">
                 <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                   Business photographs
                 </p>
                 <InvestmentPhotos photos={investment.photos} title={investment.title} />
               </div>
-            ) : null}
+            ) : (
+              <p className="mt-3 text-[13px] leading-relaxed text-muted-foreground">
+                No business photographs have been published with this opportunity.
+              </p>
+            )}
           </section>
 
           {ownerProfile ? (

@@ -46,7 +46,14 @@
       ]
     },
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$or": [
+        {
+          "data.buyer_id": "{{user.id}}"
+        },
+        {
+          "data.listing_owner_id": "{{user.id}}"
+        }
+      ]
     },
     "update": {
       "user_condition": {
