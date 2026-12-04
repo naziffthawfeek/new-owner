@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, Navigate } from "react-router-dom";
 import {
   ArrowLeft,
+  Cloud,
   Globe2,
   Loader2,
   Megaphone,
@@ -19,6 +20,7 @@ import SitePreferencesSection from "@/components/admin/settings/SitePreferencesS
 import MarketplaceRulesSection from "@/components/admin/settings/MarketplaceRulesSection";
 import AnnouncementSection from "@/components/admin/settings/AnnouncementSection";
 import RolesSection from "@/components/admin/settings/RolesSection";
+import SupabaseSection from "@/components/admin/settings/SupabaseSection";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
@@ -41,6 +43,7 @@ const SECTIONS = [
   { key: "marketplace", label: "Marketplace rules", icon: SlidersHorizontal },
   { key: "announcement", label: "Announcements", icon: Megaphone },
   { key: "roles", label: "Roles & access", icon: Users },
+  { key: "supabase", label: "Supabase", icon: Cloud },
 ];
 
 const pickValues = (record) =>
@@ -200,6 +203,7 @@ export default function AdminSettings() {
                     <AnnouncementSection values={values} set={set} />
                   ) : null}
                   {section === "roles" ? <RolesSection /> : null}
+                  {section === "supabase" ? <SupabaseSection /> : null}
                 </div>
               </>
             )}
