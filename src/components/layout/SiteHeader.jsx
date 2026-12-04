@@ -4,7 +4,7 @@ import { LogOut, Menu, Plus, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import Wordmark from "@/components/brand/Wordmark";
-import NotificationBell from "@/components/layout/NotificationBell";
+import ProfileButton from "@/components/layout/ProfileButton";
 import MessagesButton from "@/components/layout/MessagesButton";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
@@ -54,7 +54,7 @@ export default function SiteHeader() {
           {isAuthenticated ? (
             <>
               <div className="hidden sm:block">
-                <NotificationBell />
+                <ProfileButton />
               </div>
               <MessagesButton />
               <Link
