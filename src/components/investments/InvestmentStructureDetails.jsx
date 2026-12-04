@@ -1,5 +1,5 @@
 import React from "react";
-import { AlertTriangle, Percent, PieChart, Wallet, HandCoins } from "lucide-react";
+import { Info, Percent, PieChart, Wallet, HandCoins } from "lucide-react";
 import { formatLKR } from "@/lib/marketplace";
 import { structureLabel, structureSummary } from "@/lib/investments";
 
@@ -106,10 +106,9 @@ export default function InvestmentStructureDetails({ investment }) {
         ) : null}
       </dl>
 
-      <p className="mt-3 flex items-start gap-2 text-[11.5px] leading-relaxed text-muted-foreground">
-        <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
-        These are proposed terms set by the listing owner. They are not an offer, a guarantee or a
-        forecast of returns.
+      <p className="mt-3 flex items-start gap-2 text-[11px] leading-relaxed text-muted-foreground">
+        <Info className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+        Proposed terms set by the listing owner, not an offer or a guarantee of returns.
       </p>
     </section>
   );

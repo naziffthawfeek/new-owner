@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import { LogOut, Menu, Plus, User } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -7,6 +7,7 @@ import Wordmark from "@/components/brand/Wordmark";
 import ProfileButton from "@/components/layout/ProfileButton";
 import MessagesButton from "@/components/layout/MessagesButton";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { flushPendingPrivacyAcceptance } from "@/lib/privacyAcceptance";
 
 const NAV = [
   { label: "Explore", to: "/explore" },
@@ -27,6 +28,10 @@ export default function SiteHeader() {
 
   const close = () => setOpen(false);
   const isActive = (to) => location.pathname === to;
+
+  useEffect(() => {
+    if (isAuthenticated) flushPendingPrivacyAcceptance();
+  }, [isAuthenticated]);
 
   return (
     <header className="sticky top-0 z-40 border-b border-white/60 bg-white/75 backdrop-blur-xl">

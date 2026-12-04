@@ -15,7 +15,6 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { formatLKR, formatDate, timeAgo, CATEGORIES } from "@/lib/marketplace";
 import {
-  INVESTMENT_RISK_DISCLOSURE,
   INVESTMENT_STATUS_META,
   documentTypeLabel,
   operatingStatusLabel,
@@ -188,7 +187,7 @@ export default function InvestmentDetail() {
       </nav>
 
       {investment.status !== "published" ? (
-        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-[12.5px] text-amber-900">
+        <div className="mt-5 flex flex-wrap items-center gap-3 rounded-md border border-border bg-sand/50 px-4 py-3 text-[12.5px] text-navy/70">
           <StatusBadge meta={INVESTMENT_STATUS_META[investment.status]} />
           <span>
             {isOwner
@@ -379,19 +378,13 @@ export default function InvestmentDetail() {
             </section>
           ) : null}
 
-          <section className="mt-9 rounded-lg border border-amber-200 bg-amber-50/60 p-5">
-            <h2 className="flex items-center gap-2 font-display text-[18px] text-navy">
-              <AlertTriangle className="h-4 w-4 text-amber-600" /> Investment risk disclosure
-            </h2>
-            <ul className="mt-3 space-y-2 text-[12.5px] leading-relaxed text-amber-950/85">
-              {INVESTMENT_RISK_DISCLOSURE.map((line) => (
-                <li key={line} className="flex gap-2">
-                  <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-amber-600" />
-                  <span>{line}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
+          <p className="mt-9 border-t border-border pt-5 text-[11.5px] leading-relaxed text-muted-foreground">
+            Figures and terms are supplied by the listing owner and are not an offer or a guarantee. Read the{" "}
+            <Link to="/privacy" className="underline underline-offset-4 transition hover:text-navy">
+              full risk disclosure in our Privacy Policy
+            </Link>
+            .
+          </p>
         </div>
 
         <InvestmentSidebar

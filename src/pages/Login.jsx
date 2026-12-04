@@ -7,13 +7,19 @@ import { Label } from "@/components/ui/label";
 import { LogIn, Mail, Lock, Loader2 } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
+import PrivacyConsent from "@/components/auth/PrivacyConsent";
 import { safeReturnTo } from "@/lib/authReturnTo";
+import {
+  markPrivacyAcceptedForNextLogin,
+  recordPrivacyAcceptance,
+} from "@/lib/privacyAcceptance";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
   // Post-login destination (e.g. the MCP OAuth consent page sends users here
   // with returnTo so the grant flow can resume). Same-origin paths only.
   const returnTo = safeReturnTo();
@@ -21,9 +27,14 @@ export default function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (!acceptedPrivacy) {
+      setError("Please accept the Privacy Policy to continue.");
+      return;
+    }
     setLoading(true);
     try {
       await base44.auth.loginViaEmailPassword(email, password);
+      await recordPrivacyAcceptance("login");
       window.location.href = returnTo;
     } catch (err) {
       setError(err.message || "Invalid email or password");
@@ -33,6 +44,11 @@ export default function Login() {
   };
 
   const handleGoogle = () => {
+    if (!acceptedPrivacy) {
+      setError("Please accept the Privacy Policy to continue.");
+      return;
+    }
+    markPrivacyAcceptedForNextLogin();
     base44.auth.loginWithProvider("google", returnTo);
   };
 
@@ -116,6 +132,7 @@ export default function Login() {
             />
           </div>
         </div>
+        <PrivacyConsent checked={acceptedPrivacy} onChange={setAcceptedPrivacy} />
         <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
           {loading ? (
             <>

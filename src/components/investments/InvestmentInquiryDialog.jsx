@@ -229,10 +229,10 @@ export default function InvestmentInquiryDialog({ investment, open, onOpenChange
 
           {error ? <p className="text-[12px] text-rose-700">{error}</p> : null}
 
-          <p className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
+          <p className="flex items-start gap-2 rounded-md border border-border bg-sand/40 p-3 text-[11px] leading-relaxed text-muted-foreground">
             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-            Sending an inquiry does not create an investment or any agreement. Never send money or
-            identity documents through the platform.
+            Sending an inquiry does not create an investment or any agreement. Please do not send
+            money or identity documents through the platform.
           </p>
 
           <DialogFooter className="gap-2 pt-1">

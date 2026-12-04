@@ -8,8 +8,13 @@ import { UserPlus, Mail, Lock, Loader2 } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
 import GoogleIcon from "@/components/GoogleIcon";
+import PrivacyConsent from "@/components/auth/PrivacyConsent";
 import { toast } from "@/components/ui/use-toast";
 import { safeReturnTo } from "@/lib/authReturnTo";
+import {
+  markPrivacyAcceptedForNextLogin,
+  recordPrivacyAcceptance,
+} from "@/lib/privacyAcceptance";
 
 export default function Register() {
   const [email, setEmail] = useState("");
@@ -19,10 +24,15 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
   const [otpCode, setOtpCode] = useState("");
+  const [acceptedPrivacy, setAcceptedPrivacy] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (!acceptedPrivacy) {
+      setError("Please accept the Privacy Policy to continue.");
+      return;
+    }
     if (password !== confirmPassword) {
       setError("Passwords do not match");
       return;
@@ -46,6 +56,7 @@ export default function Register() {
       if (result?.access_token) {
         base44.auth.setToken(result.access_token);
       }
+      await recordPrivacyAcceptance("register");
       window.location.href = safeReturnTo();
     } catch (err) {
       setError(err.message || "Invalid verification code");
@@ -68,6 +79,11 @@ export default function Register() {
   };
 
   const handleGoogle = () => {
+    if (!acceptedPrivacy) {
+      setError("Please accept the Privacy Policy to continue.");
+      return;
+    }
+    markPrivacyAcceptedForNextLogin();
     base44.auth.loginWithProvider("google", safeReturnTo());
   };
 
@@ -216,6 +232,7 @@ export default function Register() {
             />
           </div>
         </div>
+        <PrivacyConsent id="register-privacy-consent" checked={acceptedPrivacy} onChange={setAcceptedPrivacy} />
         <Button type="submit" className="w-full h-12 font-medium" disabled={loading}>
           {loading ? (
             <>

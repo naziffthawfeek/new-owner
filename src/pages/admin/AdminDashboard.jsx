@@ -8,6 +8,7 @@ import {
   Users,
   FolderTree,
   ShieldAlert,
+  ShieldCheck,
   TrendingUp,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
@@ -19,6 +20,7 @@ import VerificationQueue from "@/components/admin/VerificationQueue";
 import UsersPanel from "@/components/admin/UsersPanel";
 import CategoriesPanel from "@/components/admin/CategoriesPanel";
 import InvestmentsPanel from "@/components/admin/InvestmentsPanel";
+import PrivacyAcceptances from "@/components/admin/PrivacyAcceptances";
 import EmptyState from "@/components/common/EmptyState";
 
 const TABS = [
@@ -28,6 +30,7 @@ const TABS = [
   { key: "reports", label: "Reports", icon: Flag },
   { key: "verifications", label: "Verification", icon: BadgeCheck },
   { key: "users", label: "Users", icon: Users },
+  { key: "privacy", label: "Privacy", icon: ShieldCheck },
   { key: "categories", label: "Categories", icon: FolderTree },
 ];
 
@@ -96,6 +99,7 @@ export default function AdminDashboard() {
           {tab === "reports" ? <ReportsQueue /> : null}
           {tab === "verifications" ? <VerificationQueue /> : null}
           {tab === "users" ? <UsersPanel /> : null}
+          {tab === "privacy" ? <PrivacyAcceptances /> : null}
           {tab === "categories" ? <CategoriesPanel /> : null}
         </div>
       </div>

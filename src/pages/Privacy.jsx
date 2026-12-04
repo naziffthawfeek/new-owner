@@ -29,6 +29,20 @@ const sections = [
     ],
   },
   {
+    heading: "Investment opportunities and risk",
+    paragraphs: [
+      "Investment opportunities are listed by business owners. New Owner does not audit, verify or endorse the figures, terms or claims in an opportunity. We do not hold, transfer or manage investment funds and we are not a party to any agreement between you and a listing owner.",
+      "Proposed returns, profit shares and repayment terms are proposals only. They are not guarantees, projections or promises of any outcome, and any historical business performance shown is separate from the proposed terms and does not predict future results.",
+      "You may lose part or all of the amount you invest. Take independent legal, financial and tax advice before committing funds.",
+    ],
+    bullets: [
+      "Structure and return terms are set by the listing owner and are not an offer, a guarantee or a forecast of returns.",
+      "Sending an inquiry does not create an investment or any agreement.",
+      "Never send money or identity documents through the platform.",
+      "Report a suspicious opportunity to our moderation team from the opportunity page.",
+    ],
+  },
+  {
     heading: "Access controls",
     paragraphs: [
       "Access to records is enforced at the database layer, not only by hiding buttons in the interface. A signed-in user can only read and edit records they own or participate in, and administrative operations are limited to accounts with the administrator role.",
@@ -44,6 +58,12 @@ const sections = [
     heading: "Cookies and sessions",
     paragraphs: [
       "We use the minimum browser storage required to keep you signed in and to remember your session. We do not run advertising trackers on listing pages.",
+    ],
+  },
+  {
+    heading: "Accepting this policy",
+    paragraphs: [
+      "When you log in or create an account you confirm that you have read and accept this policy. We record the date, time and email address of that acceptance for our records, and administrators can review those records.",
     ],
   },
   {

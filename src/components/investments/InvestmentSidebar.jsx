@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { AlertTriangle, CalendarClock, Coins, Flag, MessageSquare, Send, TrendingUp } from "lucide-react";
+import { CalendarClock, Coins, Flag, MessageSquare, Send, TrendingUp } from "lucide-react";
 import { formatLKR } from "@/lib/marketplace";
 import { structureLabel, structureSummary } from "@/lib/investments";
 import SaveButton from "@/components/listings/SaveButton";
@@ -101,13 +101,12 @@ export default function InvestmentSidebar({ investment, isOwner, onInquiry, onMe
         </button>
       </div>
 
-      <div className="mt-3 rounded-lg border border-amber-200/70 bg-amber-50/70 p-3.5">
-        <p className="flex items-start gap-2 text-[11px] leading-relaxed text-amber-900">
-          <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-          Investment involves risk, including the loss of your capital. New Owner does not verify
-          owner-provided figures and does not handle investment funds.
-        </p>
-      </div>
+      <p className="mt-3 px-1 text-[10.5px] leading-relaxed text-muted-foreground">
+        Investments carry risk, including loss of capital.{" "}
+        <Link to="/privacy" className="underline underline-offset-4 transition hover:text-navy">
+          Risk disclosure
+        </Link>
+      </p>
     </aside>
   );
 }
