@@ -25,6 +25,7 @@ import CategoryIcon from "@/components/common/CategoryIcon";
 import StatusBadge from "@/components/common/StatusBadge";
 import EmptyState from "@/components/common/EmptyState";
 import ListingGallery from "@/components/listings/ListingGallery";
+import InvestmentPhotos from "@/components/investments/InvestmentPhotos";
 import InquiryDialog from "@/components/listings/InquiryDialog";
 import ReportDialog from "@/components/listings/ReportDialog";
 import ProfileAvatar from "@/components/profile/ProfileAvatar";
@@ -350,10 +351,12 @@ export default function InvestmentDetail() {
               </p>
             )}
             {investment.photos?.length ? (
-              <p className="mt-3 text-[11.5px] text-muted-foreground">
-                {investment.photos.length} business photograph
-                {investment.photos.length === 1 ? "" : "s"} published with this opportunity.
-              </p>
+              <div className="mt-5">
+                <p className="text-[10.5px] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+                  Business photographs
+                </p>
+                <InvestmentPhotos photos={investment.photos} title={investment.title} />
+              </div>
             ) : null}
           </section>
 
