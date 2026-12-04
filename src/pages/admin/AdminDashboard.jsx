@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Navigate } from "react-router-dom";
+import { Link, Navigate } from "react-router-dom";
 import {
   LayoutDashboard,
   Building2,
@@ -9,6 +9,7 @@ import {
   FolderTree,
   ShieldAlert,
   ShieldCheck,
+  Settings,
   TrendingUp,
 } from "lucide-react";
 import { useAuth } from "@/lib/AuthContext";
@@ -22,6 +23,7 @@ import CategoriesPanel from "@/components/admin/CategoriesPanel";
 import InvestmentsPanel from "@/components/admin/InvestmentsPanel";
 import PrivacyAcceptances from "@/components/admin/PrivacyAcceptances";
 import EmptyState from "@/components/common/EmptyState";
+import { Button } from "@/components/ui/button";
 
 const TABS = [
   { key: "overview", label: "Overview", icon: LayoutDashboard },
@@ -71,6 +73,12 @@ export default function AdminDashboard() {
               Moderation, verification, reports and marketplace management.
             </p>
           </div>
+          <Button asChild variant="outline" className="gap-1.5">
+            <Link to="/admin/settings">
+              <Settings className="h-3.5 w-3.5" />
+              Admin settings
+            </Link>
+          </Button>
         </div>
 
         <div className="mt-6 flex flex-wrap gap-1 border-b border-border pb-px">

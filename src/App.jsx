@@ -22,6 +22,7 @@ import ListBusiness from '@/pages/ListBusiness';
 import ListInvestment from '@/pages/ListInvestment';
 import InvestmentDetail from '@/pages/InvestmentDetail';
 import AdminDashboard from '@/pages/admin/AdminDashboard';
+import AdminSettings from '@/pages/admin/AdminSettings';
 import Overview from '@/pages/dashboard/Overview';
 import MyListings from '@/pages/dashboard/MyListings';
 import SavedBusinesses from '@/pages/dashboard/SavedBusinesses';
@@ -96,6 +97,7 @@ const AuthenticatedApp = () => {
           <Route path="/profile/edit" element={<ProfileEdit />} />
         </Route>
         <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/settings" element={<AdminSettings />} />
       </Route>
 
       <Route path="*" element={<PageNotFound />} />
