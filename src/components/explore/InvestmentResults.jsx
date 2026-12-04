@@ -170,7 +170,7 @@ export default function InvestmentResults() {
 
       <div className="mt-6 min-w-0">
           {loading ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
               {[0, 1, 2, 3, 4, 5].map((key) => (
                 <div key={key} className="overflow-hidden rounded-lg border border-border bg-card">
                   <Skeleton className="aspect-[4/3] w-full" />
@@ -207,7 +207,7 @@ export default function InvestmentResults() {
             />
           ) : (
             <>
-              <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
                 {items.map((item) => (
                   <InvestmentCard key={item.id} investment={item} />
                 ))}

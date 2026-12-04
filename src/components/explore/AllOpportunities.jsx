@@ -38,7 +38,7 @@ export default function AllOpportunities({ onSelect }) {
   }, []);
 
   const skeleton = (
-    <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
       {[0, 1, 2].map((key) => (
         <div key={key} className="overflow-hidden rounded-lg border border-border bg-card">
           <Skeleton className="aspect-[4/3] w-full" />
@@ -71,7 +71,7 @@ export default function AllOpportunities({ onSelect }) {
           {loading ? (
             skeleton
           ) : investments.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
               {investments.map((item) => (
                 <InvestmentCard key={item.id} investment={item} />
               ))}
@@ -102,7 +102,7 @@ export default function AllOpportunities({ onSelect }) {
           {loading ? (
             skeleton
           ) : businesses.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-4 sm:grid-cols-3 sm:gap-5">
               {businesses.map((item) => (
                 <ListingCard key={item.id} listing={item} />
               ))}
