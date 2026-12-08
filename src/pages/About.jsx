@@ -139,7 +139,7 @@ export default function About() {
 
 
               </p>
-              <p>Everything you see here — the listing tools, the private messaging, the review process and the categories that organise the market — is developed and maintained in house by the founder 
+              <p>Everything you see here — the listing tools, the private messaging, the review process and the categories that organise the market — is developed and maintained in house by the founder of Beonz.
 
 
 
