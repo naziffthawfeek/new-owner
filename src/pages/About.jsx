@@ -118,9 +118,9 @@ export default function About() {
           <div className="rounded-2xl bg-black p-7 ring-1 ring-white/10 sm:p-8">
             <BeonzLogo size="lg" />
             <p className="mt-6 font-display text-[20px] leading-tight text-sand">Beonz Technologies</p>
-            <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold-500 hidden">
-              Beonz is the brand
-            </p>
+            
+
+            
             <p className="mt-4 text-[12.5px] leading-relaxed text-sand/60">
               The company behind New Owner: product design, engineering and the day-to-day running of
               the marketplace.
