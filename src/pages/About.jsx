@@ -135,9 +135,9 @@ export default function About() {
               Built and operated by Beonz Technologies
             </h2>
             <div className="mt-4 space-y-4 text-[14px] leading-[1.85] text-navy/75">
-              <p>
-                New Owner is a platform of Beonz Technologies. Beonz Technologies is the company that
-                designs, builds and runs the product; Beonz is the brand it works under.
+              <p>New Owner is a platform of Beonz Technologies. Beonz Technologies is the company that designs, builds and runs the product
+
+
               </p>
               <p>
                 Everything you see here — the listing tools, the private messaging, the review process
