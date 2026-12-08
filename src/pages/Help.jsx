@@ -18,7 +18,7 @@ import { Textarea } from "@/components/ui/textarea";
 const FAQS = [
   {
     q: "Do I need an account to browse businesses?",
-    a: "No. Every published listing is public. An account is needed to save businesses, contact a seller, or publish your own listing.",
+    a: "You need a free account to browse the full marketplace. The sample listings on the home page are public. An account also lets you save businesses, contact a seller, or publish your own listing.",
   },
   {
     q: "What does 'verification reviewed' mean?",

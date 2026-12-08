@@ -5,7 +5,7 @@ const sections = [
   {
     heading: "Using New Owner",
     paragraphs: [
-      "New Owner is a marketplace where owners of existing businesses in Sri Lanka can present them for sale, and where prospective buyers can discover and inquire about them. You may browse listings without an account. An account is required to save businesses, contact sellers, or publish a listing.",
+      "New Owner is a marketplace where owners of existing businesses in Sri Lanka can present them for sale, and where prospective buyers can discover and inquire about them. Sample listings on the home page are public. A free account is required to browse the full marketplace, save businesses, contact sellers, or publish a listing.",
       "You must provide accurate account information and keep your credentials secure. You are responsible for activity carried out through your account.",
     ],
   },

@@ -70,7 +70,7 @@ export default function HowItWorks() {
       <section className="container-page py-12 lg:py-16">
         <h2 className="font-display text-[24px] text-navy sm:text-[28px]">For buyers</h2>
         <p className="mt-2 max-w-2xl text-[13.5px] leading-relaxed text-muted-foreground">
-          Browse without an account. Create one when you want to save businesses or contact an owner.
+          Create a free account to browse the marketplace, save businesses and contact owners directly.
         </p>
         <HowItWorksSteps className="mt-6 sm:grid-cols-3" />
       </section>

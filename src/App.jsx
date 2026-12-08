@@ -68,6 +68,11 @@ const AuthenticatedApp = () => {
 
       <Route element={<PublicLayout />}>
         <Route path="/" element={<HomeGate />} />
+        <Route path="/how-it-works" element={<HowItWorks />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/help" element={<Help />} />
+        <Route path="/privacy" element={<Privacy />} />
+        <Route path="/terms" element={<Terms />} />
       </Route>
 
       <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
@@ -75,11 +80,6 @@ const AuthenticatedApp = () => {
           <Route path="/explore" element={<Explore />} />
           <Route path="/business/:id" element={<BusinessDetail />} />
           <Route path="/categories" element={<Categories />} />
-          <Route path="/how-it-works" element={<HowItWorks />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/help" element={<Help />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
           <Route path="/u/:username" element={<PublicProfile />} />
           <Route path="/list-business" element={<ListBusiness />} />
           <Route path="/list-investment" element={<ListInvestment />} />
