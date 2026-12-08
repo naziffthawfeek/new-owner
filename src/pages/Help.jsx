@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 const FAQS = [
   {
@@ -77,7 +78,7 @@ export default function Help() {
       toast({ title: "Message sent", description: "Our team will review your request." });
     } catch (err) {
       console.error(err);
-      setError("Your message could not be sent. Please email hello@newowner.lk instead.");
+      setError(`Your message could not be sent. Please email ${SUPPORT_EMAIL} instead.`);
     } finally {
       setSending(false);
     }
@@ -123,8 +124,8 @@ export default function Help() {
                 <p className="text-[13px] font-medium text-navy">Prefer email?</p>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-muted-foreground">
                   Write to{" "}
-                  <a href="mailto:hello@newowner.lk" className="text-navy underline underline-offset-4">
-                    hello@newowner.lk
+                  <a href={`mailto:${SUPPORT_EMAIL}`} className="text-navy underline underline-offset-4">
+                    {SUPPORT_EMAIL}
                   </a>{" "}
                   and include the listing reference if your question is about a specific business.
                 </p>

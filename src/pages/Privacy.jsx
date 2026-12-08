@@ -1,5 +1,6 @@
 import React from "react";
 import LegalPage from "@/components/common/LegalPage";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 const sections = [
   {
@@ -69,7 +70,7 @@ const sections = [
   {
     heading: "Contact",
     paragraphs: [
-      "For privacy questions or requests about your data, contact hello@newowner.lk. We aim to respond within ten working days.",
+      `For privacy questions or requests about your data, contact ${SUPPORT_EMAIL}. We aim to respond within ten working days.`,
     ],
   },
 ];

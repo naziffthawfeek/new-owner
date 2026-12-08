@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import Wordmark from "@/components/brand/Wordmark";
 import BeonzLogo from "@/components/brand/BeonzLogo";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 const COLUMNS = [
   {
@@ -43,10 +44,10 @@ export default function SiteFooter() {
               Every listing is reviewed before publication.
             </p>
             <a
-              href="mailto:hello@newowner.lk"
+              href={`mailto:${SUPPORT_EMAIL}`}
               className="mt-5 inline-flex items-center gap-2 text-[13px] text-sand/80 transition hover:text-gold-500"
             >
-              <Mail className="h-3.5 w-3.5" /> hello@newowner.lk
+              <Mail className="h-3.5 w-3.5" /> {SUPPORT_EMAIL}
             </a>
 
             <div className="mt-6 border-t border-white/10 pt-5">

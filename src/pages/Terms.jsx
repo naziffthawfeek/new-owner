@@ -1,5 +1,6 @@
 import React from "react";
 import LegalPage from "@/components/common/LegalPage";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 const sections = [
   {
@@ -60,7 +61,7 @@ const sections = [
   {
     heading: "Changes and contact",
     paragraphs: [
-      "We may update these terms as the marketplace develops; the date above reflects the current version. Questions can be sent to hello@newowner.lk.",
+      `We may update these terms as the marketplace develops; the date above reflects the current version. Questions can be sent to ${SUPPORT_EMAIL}.`,
     ],
   },
 ];

@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass, Handshake, ShieldCheck } from "lucide-react";
 import BeonzLogo from "@/components/brand/BeonzLogo";
+import { SUPPORT_EMAIL } from "@/lib/contact";
 
 const PRINCIPLES = [
 {
@@ -83,8 +84,8 @@ export default function About() {
             </p>
             <p className="mt-2 text-[13.5px] leading-relaxed">
               Questions about the marketplace? Write to{" "}
-              <a href="mailto:hello@newowner.lk" className="text-sand underline underline-offset-4">
-                hello@newowner.lk
+              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-sand underline underline-offset-4">
+                {SUPPORT_EMAIL}
               </a>{" "}
               or use the help page.
             </p>
