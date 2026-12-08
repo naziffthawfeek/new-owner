@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Mail } from "lucide-react";
 import Wordmark from "@/components/brand/Wordmark";
+import BeonzLogo from "@/components/brand/BeonzLogo";
 
 const COLUMNS = [
   {
@@ -47,6 +48,13 @@ export default function SiteFooter() {
             >
               <Mail className="h-3.5 w-3.5" /> hello@newowner.lk
             </a>
+
+            <div className="mt-6 border-t border-white/10 pt-5">
+              <BeonzLogo size="sm" label tone="light" />
+              <p className="mt-2.5 text-[11.5px] leading-relaxed text-sand/50">
+                New Owner is a platform of Beonz Technologies.
+              </p>
+            </div>
           </div>
 
           {COLUMNS.map((column) => (
@@ -71,7 +79,10 @@ export default function SiteFooter() {
         </div>
 
         <div className="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-[12px] text-sand/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} New Owner. Marketplace for existing businesses in Sri Lanka.</p>
+          <p>
+            © {new Date().getFullYear()} New Owner. A platform of Beonz Technologies. Marketplace for
+            existing businesses in Sri Lanka.
+          </p>
           <p>Information on listings is provided by sellers and should be independently verified.</p>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Hero from "@/components/home/Hero";
 import SampleListings from "@/components/home/SampleListings";
 import HowItWorksSteps from "@/components/home/HowItWorksSteps";
 import TrustPanel from "@/components/home/TrustPanel";
+import BrandStrip from "@/components/home/BrandStrip";
 
 function SectionHeading({ eyebrow, title }) {
   return (
@@ -90,6 +91,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <BrandStrip />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Compass, Handshake, ShieldCheck } from "lucide-react";
+import BeonzLogo from "@/components/brand/BeonzLogo";
 
 const PRINCIPLES = [
   {
@@ -108,6 +109,53 @@ export default function About() {
                 <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{item.body}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-t border-border py-12 lg:py-16">
+        <div className="container-page grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start lg:gap-12">
+          <div className="rounded-2xl bg-black p-7 ring-1 ring-white/10 sm:p-8">
+            <BeonzLogo size="lg" />
+            <p className="mt-6 font-display text-[20px] leading-tight text-sand">Beonz Technologies</p>
+            <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold-500">
+              Beonz is the brand
+            </p>
+            <p className="mt-4 text-[12.5px] leading-relaxed text-sand/60">
+              The company behind New Owner: product design, engineering and the day-to-day running of
+              the marketplace.
+            </p>
+          </div>
+
+          <div>
+            <p className="text-[10.5px] font-medium uppercase tracking-[0.2em] text-gold-600">
+              The company
+            </p>
+            <h2 className="mt-2 font-display text-[24px] leading-tight text-navy sm:text-[28px]">
+              Built and operated by Beonz Technologies
+            </h2>
+            <div className="mt-4 space-y-4 text-[14px] leading-[1.85] text-navy/75">
+              <p>
+                New Owner is a platform of Beonz Technologies. Beonz Technologies is the company that
+                designs, builds and runs the product; Beonz is the brand it works under.
+              </p>
+              <p>
+                Everything you see here — the listing tools, the private messaging, the review process
+                and the categories that organise the market — is developed and maintained in house by
+                the Beonz Technologies team.
+              </p>
+              <p>
+                We build software for decisions that matter. Taking over an established business is one
+                of those decisions, and our aim is to make it clearer, better documented and easier to
+                compare than the informal introductions it usually relies on.
+              </p>
+            </div>
+            <Link
+              to="/help"
+              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-600 transition hover:text-navy"
+            >
+              Talk to the team <ArrowRight className="h-3 w-3" />
+            </Link>
           </div>
         </div>
       </section>
