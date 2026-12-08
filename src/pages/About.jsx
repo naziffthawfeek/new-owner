@@ -4,22 +4,22 @@ import { ArrowRight, Compass, Handshake, ShieldCheck } from "lucide-react";
 import BeonzLogo from "@/components/brand/BeonzLogo";
 
 const PRINCIPLES = [
-  {
-    icon: Compass,
-    title: "Specialist, not general",
-    body: "Every listing represents an operating business or enterprise. There are no adverts for equipment, franchises to resell or vague 'opportunities'.",
-  },
-  {
-    icon: Handshake,
-    title: "One account, both sides",
-    body: "Buyers and sellers use the same account. You can save a business today and list your own tomorrow without changing roles.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Clear about what we know",
-    body: "Seller-provided figures are labelled as such. Verification labels describe a completed document review, never a promise about performance.",
-  },
-];
+{
+  icon: Compass,
+  title: "Specialist, not general",
+  body: "Every listing represents an operating business or enterprise. There are no adverts for equipment, franchises to resell or vague 'opportunities'."
+},
+{
+  icon: Handshake,
+  title: "One account, both sides",
+  body: "Buyers and sellers use the same account. You can save a business today and list your own tomorrow without changing roles."
+},
+{
+  icon: ShieldCheck,
+  title: "Clear about what we know",
+  body: "Seller-provided figures are labelled as such. Verification labels describe a completed document review, never a promise about performance."
+}];
+
 
 export default function About() {
   return (
@@ -90,8 +90,8 @@ export default function About() {
             </p>
             <Link
               to="/help"
-              className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-500 hover:underline"
-            >
+              className="mt-4 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-500 hover:underline">
+              
               Help and contact <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
@@ -102,13 +102,13 @@ export default function About() {
         <div className="container-page">
           <h2 className="font-display text-[24px] text-navy sm:text-[28px]">How we work</h2>
           <div className="mt-6 grid gap-6 sm:grid-cols-3">
-            {PRINCIPLES.map((item) => (
-              <div key={item.title} className="rounded-lg border border-border bg-card p-6">
+            {PRINCIPLES.map((item) =>
+            <div key={item.title} className="rounded-lg border border-border bg-card p-6">
                 <item.icon className="h-5 w-5 text-gold-600" strokeWidth={1.5} />
                 <h3 className="mt-4 text-[14.5px] font-medium text-navy">{item.title}</h3>
                 <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">{item.body}</p>
               </div>
-            ))}
+            )}
           </div>
         </div>
       </section>
@@ -118,7 +118,7 @@ export default function About() {
           <div className="rounded-2xl bg-black p-7 ring-1 ring-white/10 sm:p-8">
             <BeonzLogo size="lg" />
             <p className="mt-6 font-display text-[20px] leading-tight text-sand">Beonz Technologies</p>
-            <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold-500">
+            <p className="mt-2 text-[10.5px] font-medium uppercase tracking-[0.22em] text-gold-500 hidden">
               Beonz is the brand
             </p>
             <p className="mt-4 text-[12.5px] leading-relaxed text-sand/60">
@@ -152,13 +152,13 @@ export default function About() {
             </div>
             <Link
               to="/help"
-              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-600 transition hover:text-navy"
-            >
+              className="mt-5 inline-flex items-center gap-1.5 text-[12.5px] font-medium text-gold-600 transition hover:text-navy">
+              
               Talk to the team <ArrowRight className="h-3 w-3" />
             </Link>
           </div>
         </div>
       </section>
-    </div>
-  );
+    </div>);
+
 }
