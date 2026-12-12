@@ -7,8 +7,9 @@ test("Vercel serves the Vite SPA from index.html", async () => {
   assert.equal(config.buildCommand, "npm run build");
   assert.equal(config.outputDirectory, "dist");
   assert.equal(config.framework, "vite");
-  assert.deepEqual(config.rewrites, [
-    { source: "/(.*)", destination: "/index.html" },
+  assert.deepEqual(config.routes, [
+    { handle: "filesystem" },
+    { src: "/(.*)", dest: "/index.html" },
   ]);
 });
 
