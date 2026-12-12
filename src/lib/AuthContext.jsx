@@ -1,4 +1,4 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useRef } from 'react';
 import { supabase } from '@/lib/supabaseClient';
 
 /**
@@ -19,20 +19,56 @@ export const AuthProvider = ({ children }) => {
   const [authError, setAuthError] = useState(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
+  const appliedUserId = useRef(null);
+  const authLoadSequence = useRef(0);
 
   useEffect(() => {
-    checkAppState();
-    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
-      if (!session) {
+    let active = true;
+
+    void checkAppState();
+
+    const restoreSession = async () => {
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (!active) return;
+      if (sessionError) {
         setUser(null);
         setIsAuthenticated(false);
         setIsLoadingAuth(false);
         setAuthChecked(true);
+        setAuthError({
+          type: 'auth_required',
+          message: 'Authentication session could not be restored',
+        });
         return;
       }
-      checkUserAuth();
+      await loadSession(sessionData?.session);
+    };
+
+    const { data: authListener } = supabase.auth.onAuthStateChange((event, session) => {
+      if (!active) return;
+      if (event === 'SIGNED_OUT') {
+        appliedUserId.current = null;
+        setUser(null);
+        setIsAuthenticated(false);
+        setAuthError(null);
+        setIsLoadingAuth(false);
+        setAuthChecked(true);
+        return;
+      }
+      if (event === 'TOKEN_REFRESHED') return;
+      if (event === 'INITIAL_SESSION' || event === 'SIGNED_IN' || event === 'USER_UPDATED') {
+        queueMicrotask(() => {
+          if (active) void loadSession(session, event === 'USER_UPDATED');
+        });
+      }
     });
-    return () => authListener.subscription.unsubscribe();
+
+    void restoreSession();
+
+    return () => {
+      active = false;
+      authListener.subscription.unsubscribe();
+    };
   }, []);
 
   const checkAppState = async () => {
@@ -48,7 +84,6 @@ export const AuthProvider = ({ children }) => {
           .maybeSingle();
         if (settingsError) throw settingsError;
         setAppPublicSettings(publicSettings ? { id: publicSettings.id, public_settings: publicSettings } : null);
-        await checkUserAuth();
         setIsLoadingPublicSettings(false);
       } catch (appError) {
         console.error('App state check failed:', appError);
@@ -72,26 +107,36 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const checkUserAuth = async () => {
+  const loadSession = async (session, force = false) => {
+    if (!session) {
+      appliedUserId.current = null;
+      setUser(null);
+      setIsAuthenticated(false);
+      setAuthError(null);
+      setAuthChecked(true);
+      setIsLoadingAuth(false);
+      return;
+    }
+
+    const sessionUserId = session.user.id;
+    if (!force && appliedUserId.current === sessionUserId) {
+      setIsLoadingAuth(false);
+      setAuthChecked(true);
+      return;
+    }
+
+    const loadSequence = ++authLoadSequence.current;
+    appliedUserId.current = sessionUserId;
+    setIsLoadingAuth(true);
+    setAuthError(null);
+
     try {
-      // Now check if the user is authenticated
-      setIsLoadingAuth(true);
-      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
-      if (sessionError) throw sessionError;
-      const session = sessionData?.session;
-      if (!session) {
-        setUser(null);
-        setIsAuthenticated(false);
-        setAuthChecked(true);
-        setIsLoadingAuth(false);
-        return;
-      }
-      const userId = session.user.id;
       const [{ data: profile, error: profileError }, { data: isAdmin }] = await Promise.all([
-        supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
+        supabase.from("profiles").select("*").eq("id", sessionUserId).maybeSingle(),
         supabase.rpc("is_admin"),
       ]);
       if (profileError) throw profileError;
+      if (loadSequence !== authLoadSequence.current) return;
       setUser({
         id: session.user.id,
         email: session.user.email,
@@ -103,27 +148,57 @@ export const AuthProvider = ({ children }) => {
       setIsLoadingAuth(false);
       setAuthChecked(true);
     } catch (error) {
+      if (loadSequence !== authLoadSequence.current) return;
       console.error('User auth check failed:', error);
+      appliedUserId.current = null;
       setIsLoadingAuth(false);
       setIsAuthenticated(false);
       setAuthChecked(true);
-      
-      // If user auth fails, it might be an expired token
+
       if (error.status === 401 || error.status === 403) {
         setAuthError({
           type: 'auth_required',
           message: 'Authentication required'
         });
+      } else {
+        setAuthError({
+          type: 'unknown',
+          message: error.message || 'Authentication could not be restored'
+        });
       }
     }
   };
 
-  const logout = (shouldRedirect = true) => {
+  const checkUserAuth = async () => {
+    setIsLoadingAuth(true);
+    const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+    if (sessionError) {
+      appliedUserId.current = null;
+      setUser(null);
+      setIsAuthenticated(false);
+      setAuthError({
+        type: 'auth_required',
+        message: 'Authentication session could not be restored',
+      });
+      setAuthChecked(true);
+      setIsLoadingAuth(false);
+      return;
+    }
+    await loadSession(sessionData?.session);
+  };
+
+  const logout = async (shouldRedirect = true) => {
+    appliedUserId.current = null;
     setUser(null);
     setIsAuthenticated(false);
-    supabase.auth.signOut().finally(() => {
+    setAuthError(null);
+    setAuthChecked(true);
+    setIsLoadingAuth(false);
+    try {
+      await supabase.auth.signOut();
+    } finally {
       if (shouldRedirect) window.location.href = "/";
-    });
+    }
   };
 
   const navigateToLogin = () => {

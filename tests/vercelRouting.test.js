@@ -21,3 +21,18 @@ test("Supabase browser client retains URL hash session detection", async () => {
   assert.match(source, /persistSession:\s*true/);
   assert.match(source, /autoRefreshToken:\s*true/);
 });
+
+test("Auth provider restores and observes Supabase sessions", async () => {
+  const source = await readFile(
+    new URL("../src/lib/AuthContext.jsx", import.meta.url),
+    "utf8",
+  );
+  assert.match(source, /onAuthStateChange/);
+  assert.match(source, /INITIAL_SESSION/);
+  assert.match(source, /SIGNED_OUT/);
+  assert.match(source, /TOKEN_REFRESHED/);
+  assert.match(source, /supabase\.auth\.getSession/);
+  assert.match(source, /supabase\.auth\.signOut/);
+  assert.doesNotMatch(source, /localStorage\.setItem/);
+  assert.doesNotMatch(source, /sessionStorage\.setItem/);
+});
