@@ -340,9 +340,27 @@ export default function InvestmentDetail() {
         <InvestmentSidebar
           investment={investment}
           isOwner={isOwner}
-          onInquiry={() => setInquiryOpen(true)}
-          onMessage={() => setMessageOpen(true)}
-          onReport={() => setReportOpen(true)}
+          onInquiry={() => {
+            if (!isAuthenticated) {
+              window.location.href = `/login?returnTo=${encodeURIComponent(`/investments/${investment.id}`)}`;
+              return;
+            }
+            setInquiryOpen(true);
+          }}
+          onMessage={() => {
+            if (!isAuthenticated) {
+              window.location.href = `/login?returnTo=${encodeURIComponent(`/investments/${investment.id}`)}`;
+              return;
+            }
+            setMessageOpen(true);
+          }}
+          onReport={() => {
+            if (!isAuthenticated) {
+              window.location.href = `/login?returnTo=${encodeURIComponent(`/investments/${investment.id}`)}`;
+              return;
+            }
+            setReportOpen(true);
+          }}
         />
       </div>
 

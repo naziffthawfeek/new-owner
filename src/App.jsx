@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ScrollToTop from './components/ScrollToTop';
 import ProtectedRoute from '@/components/ProtectedRoute';
+import { buildLoginUrl } from '@/lib/routeAccess';
 import PublicLayout from '@/components/layout/PublicLayout';
 import DashboardLayout from '@/components/layout/DashboardLayout';
 import HomeGate from '@/pages/HomeGate';
@@ -41,8 +42,7 @@ import Mfa from '@/pages/Mfa';
 
 const LoginRedirect = () => {
   const location = useLocation();
-  const returnTo = `${location.pathname}${location.search}`;
-  return <Navigate to={`/login?returnTo=${encodeURIComponent(returnTo)}`} replace />;
+  return <Navigate to={buildLoginUrl(location.pathname, location.search)} replace />;
 };
 
 const AuthenticatedApp = () => {
@@ -75,17 +75,17 @@ const AuthenticatedApp = () => {
         <Route path="/help" element={<Help />} />
         <Route path="/privacy" element={<Privacy />} />
         <Route path="/terms" element={<Terms />} />
+        <Route path="/explore" element={<Explore />} />
+        <Route path="/business/:id" element={<BusinessDetail />} />
+        <Route path="/categories" element={<Categories />} />
+        <Route path="/u/:username" element={<PublicProfile />} />
+        <Route path="/investments/:id" element={<InvestmentDetail />} />
       </Route>
 
       <Route element={<ProtectedRoute unauthenticatedElement={<LoginRedirect />} />}>
         <Route element={<PublicLayout />}>
-          <Route path="/explore" element={<Explore />} />
-          <Route path="/business/:id" element={<BusinessDetail />} />
-          <Route path="/categories" element={<Categories />} />
-          <Route path="/u/:username" element={<PublicProfile />} />
           <Route path="/list-business" element={<ListBusiness />} />
           <Route path="/list-investment" element={<ListInvestment />} />
-          <Route path="/investments/:id" element={<InvestmentDetail />} />
         </Route>
         <Route element={<DashboardLayout />}>
           <Route path="/dashboard" element={<Overview />} />

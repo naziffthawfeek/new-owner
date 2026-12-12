@@ -345,7 +345,13 @@ export default function BusinessDetail() {
             }
             setInquiryOpen(true);
           }}
-          onReport={() => setReportOpen(true)}
+          onReport={() => {
+            if (!isAuthenticated) {
+              window.location.href = `/login?returnTo=${encodeURIComponent(`/business/${listing.id}`)}`;
+              return;
+            }
+            setReportOpen(true);
+          }}
         />
       </div>
 

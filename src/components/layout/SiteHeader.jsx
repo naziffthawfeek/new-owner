@@ -39,7 +39,7 @@ export default function SiteHeader() {
         <Wordmark />
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Main navigation">
-          {isAuthenticated ? NAV.map((item) => (
+          {NAV.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
@@ -52,7 +52,7 @@ export default function SiteHeader() {
             >
               {item.label}
             </NavLink>
-          )) : null}
+          ))}
         </nav>
 
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
