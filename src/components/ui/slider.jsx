@@ -3,7 +3,11 @@ import * as SliderPrimitive from "@radix-ui/react-slider"
 
 import { cn } from "@/lib/utils"
 
-const Slider = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {className?: string}} props */
+/** @param {React.ForwardedRef<HTMLSpanElement>} ref */
+/** @param {React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {className?: string}} props @param {React.ForwardedRef<HTMLSpanElement>} ref */
+function SliderRender({ className, ...props }, ref) {
+  return (
   <SliderPrimitive.Root
     ref={ref}
     className={cn("relative flex w-full touch-none select-none items-center", className)}
@@ -15,7 +19,9 @@ const Slider = React.forwardRef(({ className, ...props }, ref) => (
     <SliderPrimitive.Thumb
       className="block h-4 w-4 rounded-full border border-primary/50 bg-background shadow transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50" />
   </SliderPrimitive.Root>
-))
+  )
+}
+const Slider = React.forwardRef(SliderRender)
 Slider.displayName = SliderPrimitive.Root.displayName
 
 export { Slider }

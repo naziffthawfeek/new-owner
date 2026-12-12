@@ -20,6 +20,7 @@ export const initialsFor = (name) =>
     .slice(0, 2)
     .toUpperCase() || "NO";
 
+/** @param {{src?: string, name?: string, size?: "xs"|"sm"|"md"|"lg"|"xl", className?: string}} props */
 export default function ProfileAvatar({ src, name, size = "md", className }) {
   return (
     <span

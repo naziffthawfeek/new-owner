@@ -12,7 +12,7 @@
 // Adapt and test it on your own host. Calls it cannot cover are marked TODO and
 // throw a clear error instead of failing silently.
 // ============================================================================
-import { supabase } from "./supabaseClient.js";
+import { supabase } from "@/lib/supabaseClient.js";
 
 const TABLES = {
   BusinessListing: "business_listings",
@@ -139,6 +139,9 @@ function entity(name) {
       return count ?? 0;
     },
     async create(payload) {
+      if (name === "User" && payload && Object.prototype.hasOwnProperty.call(payload, "role")) {
+        throw new Error("Client role updates are forbidden; use the trusted app_admins workflow.");
+      }
       const row = {
         id: payload.id || newId(),
         created_date: nowIso(),
@@ -151,6 +154,9 @@ function entity(name) {
       return data;
     },
     async bulkCreate(payloads) {
+      if (name === "User" && payloads?.some((payload) => payload && Object.prototype.hasOwnProperty.call(payload, "role"))) {
+        throw new Error("Client role updates are forbidden; use the trusted app_admins workflow.");
+      }
       const userId = await currentUserId();
       const rows = payloads.map((payload) => ({
         id: payload.id || newId(),
@@ -164,6 +170,9 @@ function entity(name) {
       return data;
     },
     async update(id, payload) {
+      if (name === "User" && payload && Object.prototype.hasOwnProperty.call(payload, "role")) {
+        throw new Error("Client role updates are forbidden; use the trusted app_admins workflow.");
+      }
       const { data, error } = await supabase
         .from(table)
         .update({ ...payload, updated_date: nowIso() })
@@ -174,6 +183,12 @@ function entity(name) {
       return data;
     },
     async updateMany(query, change) {
+      if (name === "User") {
+        const patch = { ...(change?.$set || change), updated_date: nowIso() };
+        if (Object.prototype.hasOwnProperty.call(patch, "role")) {
+          throw new Error("Client role updates are forbidden; use the trusted app_admins workflow.");
+        }
+      }
       const patch = { ...(change?.$set || change), updated_date: nowIso() };
       const { data, error } = await applyFilters(supabase.from(table).update(patch), query).select();
       if (error) throw error;
@@ -198,7 +213,8 @@ function entity(name) {
         .on("postgres_changes", { event: "*", schema: "public", table }, (payload) => {
           callback({
             type: payload.eventType,
-            id: payload.new?.id ?? payload.old?.id,
+            id: payload.new && "id" in payload.new ? payload.new.id :
+              payload.old && "id" in payload.old ? payload.old.id : undefined,
             data: payload.new ?? payload.old,
           });
         })
@@ -243,6 +259,9 @@ const auth = {
   async updateMe(payload) {
     const userId = await currentUserId();
     if (!userId) throw new Error("Not authenticated");
+    if (payload && Object.prototype.hasOwnProperty.call(payload, "role")) {
+      throw new Error("Client role updates are forbidden; use the trusted app_admins workflow.");
+    }
     const { data, error } = await supabase
       .from("profiles")
       .update(payload)
@@ -337,9 +356,23 @@ const integrations = {
   },
 };
 
+/** @type {Record<string, ReturnType<typeof entity>>} */
+const compatEntities = new Proxy({}, { get: (_target, name) => entity(String(name)) });
+
 export const base44 = {
-  entities: new Proxy({}, { get: (_target, name) => entity(name) }),
+  entities: compatEntities,
   auth,
+  app: {
+    async getPublicSettings() {
+      const { data, error } = await supabase
+        .from("platform_settings")
+        .select("*")
+        .eq("key", "site")
+        .maybeSingle();
+      if (error) throw error;
+      return data ? { id: data.id, public_settings: data } : null;
+    },
+  },
   integrations,
   users: {
     inviteUser() {

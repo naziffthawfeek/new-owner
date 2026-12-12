@@ -34,7 +34,16 @@ const buttonVariants = cva(
   }
 )
 
-const Button = React.forwardRef(({ className, variant, size, asChild = false, ...props }, ref) => {
+/**
+ * @param {React.ComponentPropsWithoutRef<"button"> & {
+ *   className?: string,
+ *   variant?: "default"|"destructive"|"outline"|"secondary"|"ghost"|"link",
+ *   size?: "default"|"sm"|"lg"|"icon",
+ *   asChild?: boolean
+ * }} props
+ * @param {React.ForwardedRef<HTMLButtonElement>} ref
+ */
+function ButtonRender({ className, variant, size, asChild = false, ...props }, ref) {
   const Comp = asChild ? Slot : "button"
   return (
     (<Comp
@@ -42,7 +51,8 @@ const Button = React.forwardRef(({ className, variant, size, asChild = false, ..
       ref={ref}
       {...props} />)
   );
-})
+}
+const Button = React.forwardRef(ButtonRender)
 Button.displayName = "Button"
 
 export { Button, buttonVariants }

@@ -1,10 +1,18 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import { Bookmark } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/AuthContext";
 import { useSavedListings } from "@/hooks/useSavedListings";
 
+/**
+ * @param {{
+ *   listing: {id: string},
+ *   className?: string,
+ *   withLabel?: boolean,
+ *   kind?: "business"|"investment",
+ *   path?: string
+ * }} props
+ */
 export default function SaveButton({
   listing,
   className,

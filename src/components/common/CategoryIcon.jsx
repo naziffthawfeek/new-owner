@@ -38,6 +38,7 @@ const ICONS = {
   package: Package,
 };
 
+/** @param {{name?: string, category?: string, className?: string}} props */
 export default function CategoryIcon({ name, category, className = "h-5 w-5" }) {
   const key =
     name || CATEGORIES.find((c) => c.name === category)?.icon || "briefcase";

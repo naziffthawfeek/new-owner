@@ -1,4 +1,4 @@
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabaseClient";
 
 export const PRIVACY_POLICY_VERSION = "October 2026";
 
@@ -20,19 +20,25 @@ export function markPrivacyAcceptedForNextLogin() {
 }
 
 async function saveAcceptance(source, acceptedAt) {
-  const me = await base44.auth.me();
-  if (!me?.id) return;
+  const { data: sessionData } = await supabase.auth.getSession();
+  const user = sessionData?.session?.user;
+  if (!user?.id) return;
 
-  const page = await base44.entities.PolicyAcceptance.filter(
-    { user_id: me.id, policy_version: PRIVACY_POLICY_VERSION },
-    { limit: 1 }
-  );
-  const existing = page?.items || [];
-  if (existing.length) return;
+  const { data: existing } = await supabase
+    .from("policy_acceptances")
+    .select("id")
+    .eq("user_id", user.id)
+    .eq("policy_version", PRIVACY_POLICY_VERSION)
+    .limit(1);
+  if (existing?.length) return;
 
-  await base44.entities.PolicyAcceptance.create({
-    user_id: me.id,
-    user_email: me.email,
+  await supabase.from("policy_acceptances").insert({
+    id: globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random()}`,
+    created_date: new Date().toISOString(),
+    updated_date: new Date().toISOString(),
+    created_by_id: user.id,
+    user_id: user.id,
+    user_email: user.email,
     accepted_at: acceptedAt || new Date().toISOString(),
     policy_version: PRIVACY_POLICY_VERSION,
     source,

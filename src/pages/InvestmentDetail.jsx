@@ -38,6 +38,7 @@ import { Button } from "@/components/ui/button";
 const money = (value) =>
   value === null || value === undefined || value === "" ? "To be discussed" : formatLKR(value);
 
+/** @param {{label:string,value?:React.ReactNode,icon?:React.ComponentType<{className?:string,strokeWidth?:string|number}>}} props */
 function Fact({ label, value, icon: Icon }) {
   if (!value) return null;
   return (

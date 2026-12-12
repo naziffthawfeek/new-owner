@@ -14,7 +14,9 @@ const DialogPortal = DialogPrimitive.Portal
 
 const DialogClose = DialogPrimitive.Close
 
-const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof DialogPrimitive.Overlay> & {className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function DialogOverlayRender({ className, ...props }, ref) {
+  return (
   <DialogPrimitive.Overlay
     ref={ref}
     className={cn(
@@ -22,10 +24,17 @@ const DialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
       className
     )}
     {...props} />
-))
+  )
+}
+const DialogOverlay = React.forwardRef(DialogOverlayRender)
 DialogOverlay.displayName = DialogPrimitive.Overlay.displayName
 
-const DialogContent = React.forwardRef(({ className, children, ...props }, ref) => (
+/**
+ * @param {React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {className?: string, children?: React.ReactNode}} props
+ * @param {React.ForwardedRef<HTMLDivElement>} ref
+ */
+function DialogContentRender({ className, children, ...props }, ref) {
+  return (
   <DialogPortal>
     <DialogOverlay />
     <DialogPrimitive.Content
@@ -43,43 +52,65 @@ const DialogContent = React.forwardRef(({ className, children, ...props }, ref) 
       </DialogPrimitive.Close>
     </DialogPrimitive.Content>
   </DialogPortal>
-))
+  )
+}
+const DialogContent = React.forwardRef(DialogContentRender)
 DialogContent.displayName = DialogPrimitive.Content.displayName
 
-const DialogHeader = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function DialogHeader({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col space-y-1.5 text-center sm:text-left", className)}
     {...props} />
-)
+  )
+}
 DialogHeader.displayName = "DialogHeader"
 
-const DialogFooter = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function DialogFooter({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
     {...props} />
-)
+  )
+}
 DialogFooter.displayName = "DialogFooter"
 
-const DialogTitle = React.forwardRef(({ className, ...props }, ref) => (
-  <DialogPrimitive.Title
-    ref={ref}
-    className={cn("text-lg font-semibold leading-none tracking-tight", className)}
-    {...props} />
-))
+/**
+ * @param {React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title> & {className?: string}} props
+ * @param {React.ForwardedRef<HTMLHeadingElement>} ref
+ */
+function DialogTitleRender({ className, ...props }, ref) {
+  return (
+    <DialogPrimitive.Title
+      ref={ref}
+      className={cn("text-lg font-semibold leading-none tracking-tight", className)}
+      {...props} />
+  )
+}
+const DialogTitle = React.forwardRef(DialogTitleRender)
 DialogTitle.displayName = DialogPrimitive.Title.displayName
 
-const DialogDescription = React.forwardRef(({ className, ...props }, ref) => (
-  <DialogPrimitive.Description
-    ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
-    {...props} />
-))
+/**
+ * @param {React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description> & {className?: string}} props
+ * @param {React.ForwardedRef<HTMLParagraphElement>} ref
+ */
+function DialogDescriptionRender({ className, ...props }, ref) {
+  return (
+    <DialogPrimitive.Description
+      ref={ref}
+      className={cn("text-sm text-muted-foreground", className)}
+      {...props} />
+  )
+}
+const DialogDescription = React.forwardRef(DialogDescriptionRender)
 DialogDescription.displayName = DialogPrimitive.Description.displayName
 
 export {

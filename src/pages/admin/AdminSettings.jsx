@@ -24,6 +24,7 @@ import SupabaseSection from "@/components/admin/settings/SupabaseSection";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 
+/** @type {{site_name:string,tagline:string,support_email:string,support_phone:string,auto_approve_listings:boolean,require_verification:boolean,featured_slots:number,max_photos:number,listing_expiry_days:number,announcement_enabled:boolean,announcement_text:string}} */
 const DEFAULTS = {
   site_name: "New Owner",
   tagline: "Sri Lanka's marketplace for buying and selling businesses.",
@@ -46,11 +47,21 @@ const SECTIONS = [
   { key: "supabase", label: "Supabase", icon: Cloud },
 ];
 
-const pickValues = (record) =>
-  Object.keys(DEFAULTS).reduce((acc, key) => {
-    acc[key] = record?.[key] ?? DEFAULTS[key];
-    return acc;
-  }, {});
+/** @param {Record<string, unknown>|null|undefined} record */
+/** @returns {{site_name:string,tagline:string,support_email:string,support_phone:string,auto_approve_listings:boolean,require_verification:boolean,featured_slots:number,max_photos:number,listing_expiry_days:number,announcement_enabled:boolean,announcement_text:string}} */
+const pickValues = (record) => ({
+  site_name: String(record?.site_name ?? DEFAULTS.site_name),
+  tagline: String(record?.tagline ?? DEFAULTS.tagline),
+  support_email: String(record?.support_email ?? DEFAULTS.support_email),
+  support_phone: String(record?.support_phone ?? DEFAULTS.support_phone),
+  auto_approve_listings: Boolean(record?.auto_approve_listings ?? DEFAULTS.auto_approve_listings),
+  require_verification: Boolean(record?.require_verification ?? DEFAULTS.require_verification),
+  featured_slots: Number(record?.featured_slots ?? DEFAULTS.featured_slots),
+  max_photos: Number(record?.max_photos ?? DEFAULTS.max_photos),
+  listing_expiry_days: Number(record?.listing_expiry_days ?? DEFAULTS.listing_expiry_days),
+  announcement_enabled: Boolean(record?.announcement_enabled ?? DEFAULTS.announcement_enabled),
+  announcement_text: String(record?.announcement_text ?? DEFAULTS.announcement_text),
+});
 
 export default function AdminSettings() {
   const { user } = useAuth();

@@ -20,6 +20,7 @@ import {
   saveProfile,
 } from "@/lib/profile";
 
+/** @type {{display_name:string,username:string,bio:string,location:string,phone:string,avatar_url:string,contact_preference:string}} */
 const EMPTY_FORM = {
   display_name: "",
   username: "",
@@ -34,8 +35,11 @@ export default function ProfileEdit() {
   const { user, checkUserAuth } = useAuth();
   const { toast } = useToast();
   const navigate = useNavigate();
-  const [form, setForm] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState({});
+  const [form, setForm] = useState(
+    /** @type {{display_name:string,username:string,bio:string,location:string,phone:string,avatar_url:string,contact_preference:string}} */
+    (EMPTY_FORM)
+  );
+  const [errors, setErrors] = useState(/** @type {Record<string,string>} */({}));
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);

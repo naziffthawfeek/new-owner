@@ -6,6 +6,13 @@ import { structureLabel, structureSummary } from "@/lib/investments";
 const money = (value) =>
   value === null || value === undefined || value === "" ? null : formatLKR(value);
 
+/**
+ * @param {{
+ *   label: React.ReactNode,
+ *   value?: React.ReactNode,
+ *   icon?: React.ComponentType<{className?: string, strokeWidth?: string|number}>
+ * }} props
+ */
 function Term({ label, value, icon: Icon }) {
   if (!value) return null;
   return (
@@ -19,6 +26,36 @@ function Term({ label, value, icon: Icon }) {
   );
 }
 
+/**
+ * @param {{
+ *   investment: {
+ *     structure?: string,
+ *     profit_share_percentage?: number,
+ *     profit_calculation_method?: string,
+ *     profit_distribution_frequency?: string,
+ *     investment_duration?: string,
+ *     loss_sharing?: string,
+ *     profit_conditions?: string,
+ *     ownership_percentage?: number,
+ *     company_valuation?: number,
+ *     shareholding_structure?: string,
+ *     dividend_policy?: string,
+ *     exit_conditions?: string,
+ *     project_budget?: number,
+ *     project_investor_contribution?: number,
+ *     project_profit_percentage?: number,
+ *     project_duration?: string,
+ *     project_profit_method?: string,
+ *     project_risk_arrangement?: string,
+ *     investment_required?: number,
+ *     repayment_period?: string,
+ *     repayment_schedule?: string,
+ *     financing_terms?: string,
+ *     collateral_details?: string,
+ *     structure_other?: string
+ *   }
+ * }} props
+ */
 export default function InvestmentStructureDetails({ investment }) {
   const structure = investment.structure;
 

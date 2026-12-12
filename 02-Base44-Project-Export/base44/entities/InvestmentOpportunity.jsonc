@@ -1,0 +1,260 @@
+{
+  "name": "InvestmentOpportunity",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "business_listing_id": {
+      "type": "string"
+    },
+    "is_confidential": {
+      "type": "boolean",
+      "default": false
+    },
+    "category": {
+      "type": "string"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "operating_status": {
+      "type": "string",
+      "enum": [
+        "operating",
+        "expanding",
+        "new_project",
+        "seasonal"
+      ],
+      "default": "operating"
+    },
+    "years_in_operation": {
+      "type": "number"
+    },
+    "website": {
+      "type": "string"
+    },
+    "logo_url": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "investment_required": {
+      "type": "number"
+    },
+    "min_investment": {
+      "type": "number"
+    },
+    "max_investment": {
+      "type": "number"
+    },
+    "funding_purpose": {
+      "type": "string",
+      "enum": [
+        "expansion",
+        "new_branch",
+        "equipment",
+        "inventory",
+        "operations",
+        "marketing",
+        "technology",
+        "project",
+        "other"
+      ]
+    },
+    "funding_explanation": {
+      "type": "string"
+    },
+    "investors_accepted": {
+      "type": "number"
+    },
+    "funding_deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "structure": {
+      "type": "string",
+      "enum": [
+        "profit_sharing",
+        "equity",
+        "project",
+        "financing",
+        "other"
+      ]
+    },
+    "structure_other": {
+      "type": "string"
+    },
+    "profit_share_percentage": {
+      "type": "number"
+    },
+    "profit_calculation_method": {
+      "type": "string"
+    },
+    "profit_distribution_frequency": {
+      "type": "string"
+    },
+    "investment_duration": {
+      "type": "string"
+    },
+    "loss_sharing": {
+      "type": "string"
+    },
+    "profit_conditions": {
+      "type": "string"
+    },
+    "ownership_percentage": {
+      "type": "number"
+    },
+    "company_valuation": {
+      "type": "number"
+    },
+    "shareholding_structure": {
+      "type": "string"
+    },
+    "dividend_policy": {
+      "type": "string"
+    },
+    "exit_conditions": {
+      "type": "string"
+    },
+    "project_budget": {
+      "type": "number"
+    },
+    "project_investor_contribution": {
+      "type": "number"
+    },
+    "project_profit_percentage": {
+      "type": "number"
+    },
+    "project_duration": {
+      "type": "string"
+    },
+    "project_profit_method": {
+      "type": "string"
+    },
+    "project_risk_arrangement": {
+      "type": "string"
+    },
+    "repayment_period": {
+      "type": "string"
+    },
+    "repayment_schedule": {
+      "type": "string"
+    },
+    "financing_terms": {
+      "type": "string"
+    },
+    "collateral_details": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "published",
+        "rejected",
+        "suspended",
+        "paused",
+        "funding_completed",
+        "removed"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "listing_tier": {
+      "type": "string",
+      "enum": [
+        "free",
+        "featured",
+        "premium"
+      ],
+      "default": "free"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "moderation_reason": {
+      "type": "string"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "funding_completed_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "title",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -69,7 +69,7 @@ export default function ListBusiness() {
 
   const [form, setForm] = useState(DEFAULT_FORM);
   const [step, setStep] = useState(0);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState(/** @type {Record<string,string>} */({}));
   const [saving, setSaving] = useState(false);
   const [listingId, setListingId] = useState(editId || null);
   const [loading, setLoading] = useState(Boolean(editId));

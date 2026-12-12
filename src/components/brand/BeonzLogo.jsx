@@ -11,6 +11,15 @@ const SIZES = {
   lg: "h-16",
 };
 
+/**
+ * @param {{
+ *   size?: "sm"|"md"|"lg",
+ *   label?: boolean,
+ *   tone?: "dark"|"light",
+ *   chip?: boolean,
+ *   className?: string
+ * }} props
+ */
 export default function BeonzLogo({ size = "md", label = false, tone = "dark", chip = false, className }) {
   const light = tone === "light";
   return (

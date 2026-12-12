@@ -3,8 +3,22 @@ import { cn } from "../../lib/utils"
 import { buildSrcSet, buildTransformUrl, splitImageProps } from "./image-helpers"
 import { useResponsiveImage } from "./use-responsive-image"
 
-export const ResponsiveImage = React.forwardRef(
-  ({ src, parsed, fittingType, focalPoint, quality, className, style, aspectRatio, onLoad, onSourceChange, ...props }, ref) => {
+/**
+ * @param {React.HTMLAttributes<HTMLSpanElement> & {
+ *   src: string,
+ *   parsed: {baseUrl: string, filename: string},
+ *   fittingType?: "fill"| "fit",
+ *   focalPoint?: {x:number,y:number},
+ *   quality?: number,
+ *   aspectRatio?: string,
+ *   onSourceChange?: (value:string,className?:string)=>void
+ * }} props
+ * @param {React.ForwardedRef<HTMLSpanElement>} ref
+ */
+function ResponsiveImageRender(
+  { src, parsed, fittingType, focalPoint, quality, className, style, aspectRatio, onLoad, onSourceChange, ...props },
+  ref
+) {
     const { wrapperRef, imgRef, loaded, options, handleLoad } = useResponsiveImage(
       { parsed, fittingType, focalPoint, quality, className, onLoad, onSourceChange }, ref
     )
@@ -61,5 +75,5 @@ export const ResponsiveImage = React.forwardRef(
       </span>
     )
   }
-)
+export const ResponsiveImage = React.forwardRef(ResponsiveImageRender)
 ResponsiveImage.displayName = "ResponsiveImage"

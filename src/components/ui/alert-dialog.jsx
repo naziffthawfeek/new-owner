@@ -10,7 +10,9 @@ const AlertDialogTrigger = AlertDialogPrimitive.Trigger
 
 const AlertDialogPortal = AlertDialogPrimitive.Portal
 
-const AlertDialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Overlay> & {className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function AlertDialogOverlayRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPrimitive.Overlay
     className={cn(
       "fixed inset-0 z-50 bg-black/80 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -18,10 +20,14 @@ const AlertDialogOverlay = React.forwardRef(({ className, ...props }, ref) => (
     )}
     {...props}
     ref={ref} />
-))
+  )
+}
+const AlertDialogOverlay = React.forwardRef(AlertDialogOverlayRender)
 AlertDialogOverlay.displayName = AlertDialogPrimitive.Overlay.displayName
 
-const AlertDialogContent = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Content> & {className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function AlertDialogContentRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPortal>
     <AlertDialogOverlay />
     <AlertDialogPrimitive.Content
@@ -32,54 +38,78 @@ const AlertDialogContent = React.forwardRef(({ className, ...props }, ref) => (
       )}
       {...props} />
   </AlertDialogPortal>
-))
+  )
+}
+const AlertDialogContent = React.forwardRef(AlertDialogContentRender)
 AlertDialogContent.displayName = AlertDialogPrimitive.Content.displayName
 
-const AlertDialogHeader = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function AlertDialogHeader({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col space-y-2 text-center sm:text-left", className)}
     {...props} />
-)
+  )
+}
 AlertDialogHeader.displayName = "AlertDialogHeader"
 
-const AlertDialogFooter = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function AlertDialogFooter({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
     {...props} />
-)
+  )
+}
 AlertDialogFooter.displayName = "AlertDialogFooter"
 
-const AlertDialogTitle = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Title> & {className?: string}} props @param {React.ForwardedRef<HTMLHeadingElement>} ref */
+function AlertDialogTitleRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPrimitive.Title ref={ref} className={cn("text-lg font-semibold", className)} {...props} />
-))
+  )
+}
+const AlertDialogTitle = React.forwardRef(AlertDialogTitleRender)
 AlertDialogTitle.displayName = AlertDialogPrimitive.Title.displayName
 
-const AlertDialogDescription = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Description> & {className?: string}} props @param {React.ForwardedRef<HTMLParagraphElement>} ref */
+function AlertDialogDescriptionRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPrimitive.Description
     ref={ref}
     className={cn("text-sm text-muted-foreground", className)}
     {...props} />
-))
+  )
+}
+const AlertDialogDescription = React.forwardRef(AlertDialogDescriptionRender)
 AlertDialogDescription.displayName =
   AlertDialogPrimitive.Description.displayName
 
-const AlertDialogAction = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Action> & {className?: string}} props @param {React.ForwardedRef<HTMLButtonElement>} ref */
+function AlertDialogActionRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPrimitive.Action ref={ref} className={cn(buttonVariants(), className)} {...props} />
-))
+  )
+}
+const AlertDialogAction = React.forwardRef(AlertDialogActionRender)
 AlertDialogAction.displayName = AlertDialogPrimitive.Action.displayName
 
-const AlertDialogCancel = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof AlertDialogPrimitive.Cancel> & {className?: string}} props @param {React.ForwardedRef<HTMLButtonElement>} ref */
+function AlertDialogCancelRender({ className, ...props }, ref) {
+  return (
   <AlertDialogPrimitive.Cancel
     ref={ref}
     className={cn(buttonVariants({ variant: "outline" }), "mt-2 sm:mt-0", className)}
     {...props} />
-))
+  )
+}
+const AlertDialogCancel = React.forwardRef(AlertDialogCancelRender)
 AlertDialogCancel.displayName = AlertDialogPrimitive.Cancel.displayName
 
 export {

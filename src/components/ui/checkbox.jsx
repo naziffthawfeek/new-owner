@@ -4,7 +4,14 @@ import { Check } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const Checkbox = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> & {className?: string}} props */
+/** @param {React.ForwardedRef<HTMLButtonElement>} ref */
+/**
+ * @param {React.ComponentPropsWithoutRef<typeof CheckboxPrimitive.Root> & {className?: string}} props
+ * @param {React.ForwardedRef<HTMLButtonElement>} ref
+ */
+function CheckboxRender({ className, ...props }, ref) {
+  return (
   <CheckboxPrimitive.Root
     ref={ref}
     className={cn(
@@ -16,7 +23,9 @@ const Checkbox = React.forwardRef(({ className, ...props }, ref) => (
       <Check className="h-4 w-4" />
     </CheckboxPrimitive.Indicator>
   </CheckboxPrimitive.Root>
-))
+  )
+}
+const Checkbox = React.forwardRef(CheckboxRender)
 Checkbox.displayName = CheckboxPrimitive.Root.displayName
 
 export { Checkbox }

@@ -162,16 +162,18 @@ const isBlank = (value) => value === undefined || value === null || String(value
 
 const positive = (value) => !isBlank(value) && Number(value) > 0;
 
+/** @param {number} step @param {Record<string, unknown>} form @returns {Record<string,string>} */
 export function validateInvestmentStep(step, form) {
+  /** @type {Record<string,string>} */
   const errors = {};
 
   if (step === 0) {
-    if (isBlank(form.title) || form.title.trim().length < 8) {
+    if (isBlank(form.title) || String(form.title).trim().length < 8) {
       errors.title = "Use a descriptive title of at least 8 characters.";
     }
     if (!form.category) errors.category = "Choose the industry that fits best.";
     if (!form.district) errors.district = "Choose the district where the business operates.";
-    if (isBlank(form.description) || form.description.trim().length < 80) {
+    if (isBlank(form.description) || String(form.description).trim().length < 80) {
       errors.description = "Describe the business in at least 80 characters.";
     }
     if (isBlank(form.years_in_operation)) {
@@ -179,7 +181,7 @@ export function validateInvestmentStep(step, form) {
     } else if (Number(form.years_in_operation) < 0) {
       errors.years_in_operation = "Years in operation cannot be negative.";
     }
-    if (!form.photos || form.photos.length === 0) {
+    if (!Array.isArray(form.photos) || form.photos.length === 0) {
       errors.photos = "Add at least one photograph of the business.";
     }
   }
@@ -203,14 +205,14 @@ export function validateInvestmentStep(step, form) {
       }
     }
     if (!form.funding_purpose) errors.funding_purpose = "Choose what the funding is for.";
-    if (isBlank(form.funding_explanation) || form.funding_explanation.trim().length < 40) {
+    if (isBlank(form.funding_explanation) || String(form.funding_explanation).trim().length < 40) {
       errors.funding_explanation = "Explain why the funding is needed (at least 40 characters).";
     }
     if (!isBlank(form.investors_accepted) && Number(form.investors_accepted) < 1) {
       errors.investors_accepted = "Enter at least one investor.";
     }
     if (!isBlank(form.funding_deadline)) {
-      const deadline = new Date(form.funding_deadline);
+      const deadline = new Date(String(form.funding_deadline));
       if (Number.isNaN(deadline.getTime())) {
         errors.funding_deadline = "Enter a valid date.";
       }
@@ -263,7 +265,7 @@ export function validateInvestmentStep(step, form) {
       if (isBlank(form.repayment_schedule)) errors.repayment_schedule = "Describe the repayment schedule.";
       if (isBlank(form.financing_terms)) errors.financing_terms = "Describe the proposed financing terms.";
     } else if (form.structure === "other") {
-      if (isBlank(form.structure_other) || form.structure_other.trim().length < 20) {
+      if (isBlank(form.structure_other) || String(form.structure_other).trim().length < 20) {
         errors.structure_other = "Describe the arrangement in at least 20 characters.";
       }
     }
@@ -272,7 +274,9 @@ export function validateInvestmentStep(step, form) {
   return errors;
 }
 
+/** @param {Record<string, unknown>} form @returns {Record<string,string>} */
 export function validateEntireInvestment(form) {
+  /** @type {Record<string,string>} */
   let errors = {};
   for (let step = 0; step < 4; step += 1) {
     errors = { ...errors, ...validateInvestmentStep(step, form) };

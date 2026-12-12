@@ -18,21 +18,31 @@ const FALLBACK_IMAGE_URL =
  * as a plain <img>. Failed transforms retry the original URL; only a broken
  * original swaps to the generic fallback image.
  */
-const Image = React.forwardRef(
-  (
-    {
-      src: source,
-      fittingType = "fill",
-      originWidth,
-      originHeight,
-      focalPointX,
-      focalPointY,
-      quality = 90,
-      onError,
-      ...props
-    },
-    ref
-  ) => {
+/**
+ * @param {React.ImgHTMLAttributes<HTMLImageElement> & {
+ *   fittingType?: "fill"| "fit",
+ *   originWidth?: number,
+ *   originHeight?: number,
+ *   focalPointX?: number,
+ *   focalPointY?: number,
+ *   quality?: number
+ * }} props
+ * @param {React.ForwardedRef<HTMLImageElement>} ref
+ */
+function ImageRender(
+  {
+    src: source,
+    fittingType = "fill",
+    originWidth,
+    originHeight,
+    focalPointX,
+    focalPointY,
+    quality = 90,
+    onError,
+    ...props
+  },
+  ref
+) {
     const [previewSource, setPreviewSource] = React.useState(null)
     const preview = previewSource?.source === source ? previewSource : null
     const src = preview ? preview.value : source
@@ -105,7 +115,7 @@ const Image = React.forwardRef(
       />
     )
   }
-)
+const Image = React.forwardRef(ImageRender)
 Image.displayName = "Image"
 
 export { Image }

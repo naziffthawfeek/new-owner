@@ -1,10 +1,17 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
-import { base44 } from '@/api/base44Client';
-import { appParams } from '@/lib/app-params';
+import { supabase } from '@/lib/supabaseClient';
 
-const AuthContext = createContext();
+/**
+ * @typedef {{
+ *   id:string,email?:string,full_name?:string,display_name?:string,username?:string,phone?:string,location?:string,bio?:string,avatar_url?:string,contact_preference?:string,role?:string,created_date?:string
+ * }} AuthUser
+ */
+/** @typedef {{user:AuthUser|null,isAuthenticated:boolean,isLoadingAuth:boolean,isLoadingPublicSettings:boolean,authError:unknown,appPublicSettings:unknown,authChecked:boolean,logout:(shouldRedirect?:boolean)=>void,navigateToLogin:()=>void,checkUserAuth:()=>Promise<void>,checkAppState:()=>Promise<void>}} AuthContextValue */
+const AuthContext = createContext(/** @type {AuthContextValue|null} */(null));
 
 export const AuthProvider = ({ children }) => {
+  /** @typedef {{id:string,email?:string,full_name?:string,display_name?:string,username?:string,phone?:string,location?:string,bio?:string,avatar_url?:string,contact_preference?:string,role?:string,created_date?:string}} AuthUser */
+  /** @type {[AuthUser|null, React.Dispatch<React.SetStateAction<AuthUser|null>>]} */
   const [user, setUser] = useState(null);
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [isLoadingAuth, setIsLoadingAuth] = useState(true);
@@ -15,6 +22,17 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     checkAppState();
+    const { data: authListener } = supabase.auth.onAuthStateChange((_event, session) => {
+      if (!session) {
+        setUser(null);
+        setIsAuthenticated(false);
+        setIsLoadingAuth(false);
+        setAuthChecked(true);
+        return;
+      }
+      checkUserAuth();
+    });
+    return () => authListener.subscription.unsubscribe();
   }, []);
 
   const checkAppState = async () => {
@@ -23,46 +41,23 @@ export const AuthProvider = ({ children }) => {
       setAuthError(null);
       
       try {
-        const publicSettings = await base44.app.getPublicSettings();
-        setAppPublicSettings(publicSettings);
-        
-        // If we got the app public settings successfully, check if user is authenticated
-        if (appParams.token) {
-          await checkUserAuth();
-        } else {
-          setIsLoadingAuth(false);
-          setIsAuthenticated(false);
-          setAuthChecked(true);
-        }
+        const { data: publicSettings, error: settingsError } = await supabase
+          .from("platform_settings")
+          .select("*")
+          .eq("key", "site")
+          .maybeSingle();
+        if (settingsError) throw settingsError;
+        setAppPublicSettings(publicSettings ? { id: publicSettings.id, public_settings: publicSettings } : null);
+        await checkUserAuth();
         setIsLoadingPublicSettings(false);
       } catch (appError) {
         console.error('App state check failed:', appError);
         
         // Handle app-level errors
-        if (appError.status === 403 && appError.data?.extra_data?.reason) {
-          const reason = appError.data.extra_data.reason;
-          if (reason === 'auth_required') {
-            setAuthError({
-              type: 'auth_required',
-              message: 'Authentication required'
-            });
-          } else if (reason === 'user_not_registered') {
-            setAuthError({
-              type: 'user_not_registered',
-              message: 'User not registered for this app'
-            });
-          } else {
-            setAuthError({
-              type: reason,
-              message: appError.message
-            });
-          }
-        } else {
-          setAuthError({
-            type: 'unknown',
-            message: appError.message || 'Failed to load app'
-          });
-        }
+        setAuthError({
+          type: 'unknown',
+          message: appError.message || 'Failed to load app'
+        });
         setIsLoadingPublicSettings(false);
         setIsLoadingAuth(false);
       }
@@ -81,8 +76,29 @@ export const AuthProvider = ({ children }) => {
     try {
       // Now check if the user is authenticated
       setIsLoadingAuth(true);
-      const currentUser = await base44.auth.me();
-      setUser(currentUser);
+      const { data: sessionData, error: sessionError } = await supabase.auth.getSession();
+      if (sessionError) throw sessionError;
+      const session = sessionData?.session;
+      if (!session) {
+        setUser(null);
+        setIsAuthenticated(false);
+        setAuthChecked(true);
+        setIsLoadingAuth(false);
+        return;
+      }
+      const userId = session.user.id;
+      const [{ data: profile, error: profileError }, { data: isAdmin }] = await Promise.all([
+        supabase.from("profiles").select("*").eq("id", userId).maybeSingle(),
+        supabase.rpc("is_admin"),
+      ]);
+      if (profileError) throw profileError;
+      setUser({
+        id: session.user.id,
+        email: session.user.email,
+        full_name: profile?.full_name || session.user.user_metadata?.full_name || "",
+        role: isAdmin ? "admin" : "user",
+        ...(profile || {}),
+      });
       setIsAuthenticated(true);
       setIsLoadingAuth(false);
       setAuthChecked(true);
@@ -105,19 +121,14 @@ export const AuthProvider = ({ children }) => {
   const logout = (shouldRedirect = true) => {
     setUser(null);
     setIsAuthenticated(false);
-    
-    if (shouldRedirect) {
-      // Use the SDK's logout method which handles token cleanup and redirect
-      base44.auth.logout(window.location.href);
-    } else {
-      // Just remove the token without redirect
-      base44.auth.logout();
-    }
+    supabase.auth.signOut().finally(() => {
+      if (shouldRedirect) window.location.href = "/";
+    });
   };
 
   const navigateToLogin = () => {
-    // Use the SDK's redirectToLogin method
-    base44.auth.redirectToLogin(window.location.href);
+    const nextUrl = `${window.location.pathname}${window.location.search}`;
+    window.location.href = `/login?returnTo=${encodeURIComponent(nextUrl)}`;
   };
 
   return (

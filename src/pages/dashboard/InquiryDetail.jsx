@@ -94,7 +94,12 @@ export default function InquiryDetail() {
           : [...previous, record]
       );
     });
-    return unsubscribe;
+    return () => {
+      const result = unsubscribe();
+      if (result && typeof result.then === "function") {
+        void result;
+      }
+    };
   }, [id]);
 
   const isOwner = inquiry && user?.id === inquiry.listing_owner_id;

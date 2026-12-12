@@ -1,6 +1,12 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * @param {{
+ *   meta?: {label?: React.ReactNode, className?: string},
+ *   className?: string
+ * }} props
+ */
 export default function StatusBadge({ meta, className }) {
   if (!meta) return null;
   return (

@@ -2,6 +2,16 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 
+/**
+ * @returns {{
+ *   saved: Array<{listing_id:string,listing_title?:string,kind?:string,id:string}>,
+ *   savedIds:Set<string>,
+ *   isLoading:boolean,
+ *   isSaved:(id:string)=>boolean,
+ *   toggle:(listing:{id:string,title?:string},kind?:string)=>Promise<{saved:boolean}>,
+ *   isToggling:boolean
+ * }}
+ */
 export function useSavedListings() {
   const { user, isAuthenticated } = useAuth();
   const queryClient = useQueryClient();
@@ -21,7 +31,9 @@ export function useSavedListings() {
   const savedIds = new Set(saved.map((s) => s.listing_id));
 
   const toggle = useMutation({
-    mutationFn: async ({ listing, kind }) => {
+    /** @param {{listing:{id:string,title?:string},kind:string}} variables */
+    mutationFn: async (/** @type {{listing:{id:string,title?:string},kind:string}} */ variables) => {
+      const { listing, kind } = variables;
       const existing = saved.find(
         (s) => s.listing_id === listing.id && (s.kind || "business") === kind
       );

@@ -13,12 +13,12 @@ export default function Categories() {
 
   useEffect(() => {
     let active = true;
-    base44.entities.BusinessListing.aggregate({ query: { status: "published" }, groupBy: "category" })
+    base44.entities.BusinessListing.filter({ status: "published" }, { limit: 1000 })
       .then((result) => {
         if (!active) return;
         const map = {};
-        (result?.rows || []).forEach((row) => {
-          map[row.category] = row.count;
+        (result?.items || result || []).forEach((row) => {
+          map[row.category] = (map[row.category] || 0) + 1;
         });
         setCounts(map);
       })

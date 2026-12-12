@@ -4,21 +4,30 @@ import { Minus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
-const InputOTP = React.forwardRef(({ className, containerClassName, ...props }, ref) => (
+/** @param {React.ComponentProps<typeof OTPInput> & {className?: string, containerClassName?: string}} props @param {React.ForwardedRef<HTMLInputElement>} ref */
+function InputOTPRender({ className, containerClassName, ...props }, ref) {
+  return (
   <OTPInput
     ref={ref}
     containerClassName={cn("flex items-center gap-2 has-[:disabled]:opacity-50", containerClassName)}
     className={cn("disabled:cursor-not-allowed", className)}
     {...props} />
-))
+  )
+}
+const InputOTP = React.forwardRef(InputOTPRender)
 InputOTP.displayName = "InputOTP"
 
-const InputOTPGroup = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function InputOTPGroupRender({ className, ...props }, ref) {
+  return (
   <div ref={ref} className={cn("flex items-center", className)} {...props} />
-))
+  )
+}
+const InputOTPGroup = React.forwardRef(InputOTPGroupRender)
 InputOTPGroup.displayName = "InputOTPGroup"
 
-const InputOTPSlot = React.forwardRef(({ index, className, ...props }, ref) => {
+/** @param {React.HTMLAttributes<HTMLDivElement> & {index: number, className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function InputOTPSlotRender({ index, className, ...props }, ref) {
   const inputOTPContext = React.useContext(OTPInputContext)
   const { char, hasFakeCaret, isActive } = inputOTPContext.slots[index]
 
@@ -40,14 +49,19 @@ const InputOTPSlot = React.forwardRef(({ index, className, ...props }, ref) => {
       )}
     </div>)
   );
-})
+}
+const InputOTPSlot = React.forwardRef(InputOTPSlotRender)
 InputOTPSlot.displayName = "InputOTPSlot"
 
-const InputOTPSeparator = React.forwardRef(({ ...props }, ref) => (
+/** @param {React.HTMLAttributes<HTMLDivElement>} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function InputOTPSeparatorRender({ ...props }, ref) {
+  return (
   <div ref={ref} role="separator" {...props}>
     <Minus />
   </div>
-))
+  )
+}
+const InputOTPSeparator = React.forwardRef(InputOTPSeparatorRender)
 InputOTPSeparator.displayName = "InputOTPSeparator"
 
 export { InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator }

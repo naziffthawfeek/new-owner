@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabaseClient";
+import { useAuth } from "@/lib/AuthContext";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,6 +14,7 @@ import {
   markPrivacyAcceptedForNextLogin,
   recordPrivacyAcceptance,
 } from "@/lib/privacyAcceptance";
+import { validateGoogleOAuthSession } from "@/lib/accountMigrationSecurity";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -23,6 +25,35 @@ export default function Login() {
   // Post-login destination (e.g. the MCP OAuth consent page sends users here
   // with returnTo so the grant flow can resume). Same-origin paths only.
   const returnTo = safeReturnTo();
+  const { isAuthenticated, checkUserAuth } = useAuth();
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const finishOAuthLogin = async () => {
+      const { data: sessionData } = await supabase.auth.getSession();
+      const session = sessionData?.session;
+      const googleIdentity = session?.user?.identities?.find(
+        (identity) => identity.provider === "google",
+      );
+      if (googleIdentity) {
+        const verified = validateGoogleOAuthSession(session);
+        if (!verified.ok) {
+          await supabase.auth.signOut();
+          setError("Google sign-in could not be verified for this account.");
+          setLoading(false);
+          return;
+        }
+      }
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal?.currentLevel === "aal1" && aal?.nextLevel === "aal2") {
+        window.location.href = `/mfa?returnTo=${encodeURIComponent(returnTo)}`;
+        return;
+      }
+      await recordPrivacyAcceptance("login");
+      window.location.href = returnTo;
+    };
+    finishOAuthLogin();
+  }, [isAuthenticated, returnTo]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -33,7 +64,14 @@ export default function Login() {
     }
     setLoading(true);
     try {
-      await base44.auth.loginViaEmailPassword(email, password);
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      if (error) throw error;
+      const { data: aal } = await supabase.auth.mfa.getAuthenticatorAssuranceLevel();
+      if (aal?.currentLevel === "aal1" && aal?.nextLevel === "aal2") {
+        window.location.href = `/mfa?returnTo=${encodeURIComponent(returnTo)}`;
+        return;
+      }
+      if (data?.session) await checkUserAuth();
       await recordPrivacyAcceptance("login");
       window.location.href = returnTo;
     } catch (err) {
@@ -49,7 +87,12 @@ export default function Login() {
       return;
     }
     markPrivacyAcceptedForNextLogin();
-    base44.auth.loginWithProvider("google", returnTo);
+    supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: `${window.location.origin}/login?returnTo=${encodeURIComponent(returnTo)}`,
+      },
+    }).catch((err) => setError(err.message || "Google sign-in failed"));
   };
 
   return (

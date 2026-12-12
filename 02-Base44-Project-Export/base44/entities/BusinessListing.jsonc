@@ -1,0 +1,184 @@
+{
+  "name": "BusinessListing",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "business_name": {
+      "type": "string"
+    },
+    "is_confidential": {
+      "type": "boolean",
+      "default": false
+    },
+    "category": {
+      "type": "string"
+    },
+    "subcategory": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "province": {
+      "type": "string"
+    },
+    "district": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "asking_price": {
+      "type": "number"
+    },
+    "price_negotiable": {
+      "type": "boolean",
+      "default": true
+    },
+    "years_in_operation": {
+      "type": "number"
+    },
+    "reason_for_selling": {
+      "type": "string"
+    },
+    "annual_revenue": {
+      "type": "number"
+    },
+    "revenue_period": {
+      "type": "string"
+    },
+    "annual_net_profit": {
+      "type": "number"
+    },
+    "profit_period": {
+      "type": "string"
+    },
+    "monthly_expenses": {
+      "type": "number"
+    },
+    "financials_disclosed": {
+      "type": "boolean",
+      "default": false
+    },
+    "assets_included": {
+      "type": "string"
+    },
+    "inventory_included": {
+      "type": "boolean",
+      "default": false
+    },
+    "inventory_value": {
+      "type": "number"
+    },
+    "employees_count": {
+      "type": "number"
+    },
+    "website": {
+      "type": "string"
+    },
+    "registration_number": {
+      "type": "string"
+    },
+    "photos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending",
+        "published",
+        "rejected",
+        "suspended",
+        "paused",
+        "removed"
+      ],
+      "default": "draft"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "pending",
+        "verified",
+        "declined"
+      ],
+      "default": "unverified"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_demo": {
+      "type": "boolean",
+      "default": false
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "moderation_reason": {
+      "type": "string"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "title",
+    "category",
+    "district",
+    "description",
+    "asking_price",
+    "status"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

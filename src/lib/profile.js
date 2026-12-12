@@ -1,4 +1,13 @@
 import { base44 } from "@/api/base44Client";
+import { supabase } from "@/lib/supabaseClient";
+
+class ProfileFieldError extends Error {
+  /** @param {string} message @param {Record<string,string>} [fieldErrors] */
+  constructor(message, fieldErrors) {
+    super(message);
+    this.fieldErrors = fieldErrors || {};
+  }
+}
 
 export const USERNAME_PATTERN = /^[A-Za-z0-9_]{3,20}$/;
 export const USERNAME_HINT = "3–20 characters. Letters, numbers and underscores only.";
@@ -29,7 +38,12 @@ export const contactOption = (value) =>
 
 export const normalizeUsername = (value) => String(value || "").trim().toLowerCase();
 
+/**
+ * @param {{display_name?:string,username?:string,bio?:string,location?:string,phone?:string}} values
+ * @returns {Record<string,string>}
+ */
 export function validateProfile(values) {
+  /** @type {Record<string,string>} */
   const errors = {};
   const displayName = String(values.display_name || "").trim();
   const username = String(values.username || "").trim();
@@ -62,15 +76,23 @@ export function validateProfile(values) {
   return errors;
 }
 
-export const publicProfileFields = (values) => ({
-  username: String(values.username || "").trim(),
-  username_lower: normalizeUsername(values.username),
-  display_name: String(values.display_name || "").trim(),
-  avatar_url: values.avatar_url || "",
-  bio: String(values.bio || "").trim(),
-  location: String(values.location || "").trim(),
-  contact_preference: values.contact_preference || "platform_only",
-});
+/**
+ * @param {{username?:string,display_name?:string,avatar_url?:string,bio?:string,location?:string,contact_preference?:string}} values
+ * @returns {Record<string,string>}
+ */
+export const publicProfileFields = (values) => {
+  /** @type {Record<string,string>} */
+  const fields = {
+    username: String(values.username || "").trim(),
+    username_lower: normalizeUsername(values.username),
+    display_name: String(values.display_name || "").trim(),
+    avatar_url: values.avatar_url || "",
+    bio: String(values.bio || "").trim(),
+    location: String(values.location || "").trim(),
+    contact_preference: values.contact_preference || "platform_only",
+  };
+  return fields;
+};
 
 export async function isUsernameTaken(username, userId) {
   const value = String(username || "").trim();
@@ -126,8 +148,7 @@ export async function ensurePublicProfile(user) {
 export async function saveProfile(user, values) {
   const errors = validateProfile(values);
   if (Object.keys(errors).length) {
-    const error = new Error("Please check the highlighted fields.");
-    error.fieldErrors = errors;
+    const error = new ProfileFieldError("Please check the highlighted fields.", errors);
     throw error;
   }
 
@@ -136,10 +157,9 @@ export async function saveProfile(user, values) {
   const previousUsername = String(user?.username || "");
 
   if (await isUsernameTaken(username, user.id)) {
-    const error = new Error("That username is already taken.");
-    error.fieldErrors = {
+    const error = new ProfileFieldError("That username is already taken.", {
       username: "That username belongs to another account. Please choose a different one.",
-    };
+    });
     throw error;
   }
 
@@ -153,7 +173,19 @@ export async function saveProfile(user, values) {
     contact_preference: values.contact_preference || "platform_only",
   };
 
-  await base44.auth.updateMe(payload);
+  const { error: profileError } = await supabase
+    .from("profiles")
+    .update({
+      full_name: payload.display_name,
+      bio: payload.bio,
+      location: payload.location,
+      phone: payload.phone,
+      avatar_url: payload.avatar_url,
+      contact_preference: payload.contact_preference,
+      updated_at: new Date().toISOString(),
+    })
+    .eq("id", user.id);
+  if (profileError) throw profileError;
 
   const fields = publicProfileFields(payload);
   const existing = await fetchMyPublicProfile(user.id);
@@ -164,7 +196,15 @@ export async function saveProfile(user, values) {
       ? await base44.entities.PublicProfile.update(existing.id, fields)
       : await base44.entities.PublicProfile.create(fields);
   } catch (error) {
-    await base44.auth.updateMe({ username: previousUsername });
+    if (previousUsername) {
+      const previousProfile = await fetchMyPublicProfile(user.id);
+      if (previousProfile) {
+        await base44.entities.PublicProfile.update(previousProfile.id, {
+          username: previousUsername,
+          username_lower: normalizeUsername(previousUsername),
+        });
+      }
+    }
     throw error;
   }
 
@@ -177,11 +217,9 @@ export async function saveProfile(user, values) {
   const winner = (claims.items || [])[0];
   if (winner && winner.id !== record.id) {
     await base44.entities.PublicProfile.delete(record.id);
-    await base44.auth.updateMe({ username: previousUsername });
-    const error = new Error("That username was just claimed by another account.");
-    error.fieldErrors = {
+    const error = new ProfileFieldError("That username was just claimed by another account.", {
       username: "Someone claimed that username a moment ago. Please choose another.",
-    };
+    });
     throw error;
   }
 

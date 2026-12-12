@@ -1,0 +1,89 @@
+﻿{
+    "startUtc":  "2026-12-11T21:20:32.5718897Z",
+    "mode":  "dry-run",
+    "projectRef":  "jdgykogytlmmatxtspjy",
+    "files":  [
+
+              ],
+    "entities":  [
+                     {
+                         "table":  "business_listings",
+                         "sourceFile":  "BusinessListing_export.csv",
+                         "sourceRows":  16,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "categories",
+                         "sourceFile":  "Category_export.csv",
+                         "sourceRows":  17,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "inquiries",
+                         "sourceFile":  "Inquiry_export.csv",
+                         "sourceRows":  3,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "investment_documents",
+                         "sourceFile":  "InvestmentDocument_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "investment_opportunities",
+                         "sourceFile":  "InvestmentOpportunity_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "messages",
+                         "sourceFile":  "Message_export.csv",
+                         "sourceRows":  8,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "notifications",
+                         "sourceFile":  "Notification_export.csv",
+                         "sourceRows":  8,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "platform_settings",
+                         "sourceFile":  "PlatformSetting_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "public_profiles",
+                         "sourceFile":  "PublicProfile_export.csv",
+                         "sourceRows":  3,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "verification_requests",
+                         "sourceFile":  "VerificationRequest_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     }
+                 ],
+    "failures":  [
+
+                 ],
+    "duplicates":  [
+
+                   ],
+    "skipped":  [
+                    {
+                        "category":  "files",
+                        "reason":  "File download and storage upload are intentionally not executed by this utility",
+                        "fields":  [
+                                       "photos",
+                                       "logo_url",
+                                       "avatar_url",
+                                       "file_uri",
+                                       "evidence_file_uri"
+                                   ]
+                    }
+                ]
+}

@@ -1,0 +1,311 @@
+﻿{
+    "startUtc":  "2026-12-11T21:39:26.1505497Z",
+    "mode":  "dry-run",
+    "projectRef":  "jdgykogytlmmatxtspjy",
+    "account":  "No database mutation was requested or executed",
+    "entities":  [
+                     {
+                         "table":  "business_listings",
+                         "sourceFile":  "BusinessListing_export.csv",
+                         "sourceRows":  16,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "categories",
+                         "sourceFile":  "Category_export.csv",
+                         "sourceRows":  17,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "inquiries",
+                         "sourceFile":  "Inquiry_export.csv",
+                         "sourceRows":  3,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "investment_documents",
+                         "sourceFile":  "InvestmentDocument_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "investment_opportunities",
+                         "sourceFile":  "InvestmentOpportunity_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "investment_inquiries",
+                         "sourceFile":  "InvestmentInquiry_export.csv",
+                         "sourceRows":  0,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "messages",
+                         "sourceFile":  "Message_export.csv",
+                         "sourceRows":  8,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "notifications",
+                         "sourceFile":  "Notification_export.csv",
+                         "sourceRows":  8,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "policy_acceptances",
+                         "sourceFile":  "PolicyAcceptance_export.csv",
+                         "sourceRows":  0,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "public_profiles",
+                         "sourceFile":  "PublicProfile_export.csv",
+                         "sourceRows":  3,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "reports",
+                         "sourceFile":  "Report_export.csv",
+                         "sourceRows":  0,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "saved_listings",
+                         "sourceFile":  "SavedListing_export.csv",
+                         "sourceRows":  0,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "verification_requests",
+                         "sourceFile":  "VerificationRequest_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     },
+                     {
+                         "table":  "platform_settings",
+                         "sourceFile":  "PlatformSetting_export.csv",
+                         "sourceRows":  1,
+                         "duplicateIds":  0
+                     }
+                 ],
+    "failures":  [
+
+                 ],
+    "duplicates":  [
+
+                   ],
+    "unresolvedUsers":  [
+                            {
+                                "accountIndex":  1,
+                                "emailPresent":  true,
+                                "role":  "user",
+                                "status":  "active",
+                                "legacyId":  "6aed87ec234793d0001fe9d5",
+                                "publicProfileId":  "6b087ced34fd843d731bd6b5",
+                                "profileMatchCount":  1,
+                                "mappingStatus":  "Profile-correlated only; Supabase Auth UUID unavailable"
+                            },
+                            {
+                                "accountIndex":  2,
+                                "emailPresent":  true,
+                                "role":  "user",
+                                "status":  "active",
+                                "legacyId":  "6adb441bfcd4d90074be4959",
+                                "publicProfileId":  "6adb4746548692fd7fdbfc81",
+                                "profileMatchCount":  1,
+                                "mappingStatus":  "Profile-correlated only; Supabase Auth UUID unavailable"
+                            },
+                            {
+                                "accountIndex":  3,
+                                "emailPresent":  true,
+                                "role":  "admin",
+                                "status":  "active",
+                                "legacyId":  "6adb3dfbbc31436481cb6427",
+                                "publicProfileId":  "6aed75647d4dee1a9e6e6110",
+                                "profileMatchCount":  1,
+                                "mappingStatus":  "Profile-correlated only; Supabase Auth UUID unavailable"
+                            },
+                            {
+                                "accountIndex":  4,
+                                "emailPresent":  true,
+                                "role":  "admin",
+                                "status":  "invited",
+                                "legacyId":  null,
+                                "publicProfileId":  null,
+                                "profileMatchCount":  0,
+                                "mappingStatus":  "Unmapped: no legacy Base44 ID or Supabase Auth UUID"
+                            }
+                        ],
+    "skipped":  [
+                    {
+                        "table":  "investment_documents",
+                        "id":  "6b112dcc7f6bcc33d798f6c0",
+                        "field":  "file_uri",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6b0801f400113272d709a00a",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adef1bd1dcdd21e72834efa",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9361",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9360",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935f",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935e",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935d",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935c",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935b",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da935a",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9359",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9358",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9357",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9356",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9355",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "business_listings",
+                        "id":  "6adb401c71866c3977da9354",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "verification_requests",
+                        "id":  "6b0c11700e140d60d9776dc9",
+                        "field":  "evidence_file_uri",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "public_profiles",
+                        "id":  "6b087ced34fd843d731bd6b5",
+                        "field":  "avatar_url",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "public_profiles",
+                        "id":  "6aed75647d4dee1a9e6e6110",
+                        "field":  "avatar_url",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "public_profiles",
+                        "id":  "6adb4746548692fd7fdbfc81",
+                        "field":  "avatar_url",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "investment_opportunities",
+                        "id":  "6b112dcc9373b773c97736dc",
+                        "field":  "photos",
+                        "reason":  "File download/storage upload is deferred"
+                    },
+                    {
+                        "table":  "investment_opportunities",
+                        "id":  "6b112dcc9373b773c97736dc",
+                        "field":  "logo_url",
+                        "reason":  "File download/storage upload is deferred"
+                    }
+                ],
+    "unsupportedColumns":  [
+
+                           ],
+    "identity":  {
+                     "totalBase44Users":  4,
+                     "uniqueLegacyReferences":  3,
+                     "successfullyMapped":  0,
+                     "csvCorrelatedIdentities":  3,
+                     "unmapped":  4,
+                     "ambiguous":  0,
+                     "conflicting":  0,
+                     "reason":  "Four accounts are confirmed separate identities. The CSV lacks legacy IDs and Supabase UUIDs; no email-only or UUID inference was used."
+                 },
+    "adminIdentity":  {
+                          "authoritativeBase44AdminRoleRows":  2,
+                          "activeAdminRows":  1,
+                          "invitedAdminRows":  1,
+                          "confirmedPrimaryAdminName":  "Thawfeek Naziff",
+                          "confirmedPrimaryAdminEmail":  "thawfeeknaziff1@gmail.com",
+                          "confirmedPrimaryAdminLegacyId":  "6adb3dfbbc31436481cb6427",
+                          "confirmedPrimaryAdminPublicProfileId":  "6aed75647d4dee1a9e6e6110",
+                          "legacyReferenceMatchCount":  65,
+                          "confirmedPrimaryAdminUUID":  null,
+                          "confirmedInvitedAdminUUID":  null,
+                          "restoreStatus":  "Primary legacy ID confirmed; blocked on Supabase Auth UUID verification"
+                      },
+    "duplicateBusinessListingCopy":  {
+                                         "canonical":  "01-Base44-Data-Exports/BusinessListing_export.csv",
+                                         "duplicateOutsideRepository":  "Downloads/BusinessListing_export.csv",
+                                         "action":  "Excluded from import; neither original modified"
+                                     }
+}

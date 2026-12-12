@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Loader2, UserPlus, Users } from "lucide-react";
+import { UserPlus, Users } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useToast } from "@/components/ui/use-toast";
@@ -15,10 +15,8 @@ export default function UsersPanel() {
   const [users, setUsers] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState("");
-  const [busyId, setBusyId] = useState(null);
   const [inviteEmail, setInviteEmail] = useState("");
   const [inviteRole, setInviteRole] = useState("user");
-  const [inviting, setInviting] = useState(false);
 
   const load = async () => {
     setLoading(true);
@@ -37,35 +35,23 @@ export default function UsersPanel() {
     load();
   }, []);
 
-  const changeRole = async (target, role) => {
-    setBusyId(target.id);
-    try {
-      await base44.entities.User.update(target.id, { role });
-      toast({ title: `Role updated to ${role}` });
-      await load();
-    } catch (error) {
-      console.error(error);
-      toast({ title: "Could not change the role", variant: "destructive" });
-    } finally {
-      setBusyId(null);
-    }
+  const changeRole = (target, role) => {
+    void target;
+    void role;
+    toast({
+      title: "Administrator changes are unavailable",
+      description: "Use the approved server-side identity and app_admins workflow.",
+      variant: "destructive",
+    });
   };
 
   const invite = async (event) => {
     event.preventDefault();
-    if (!inviteEmail.trim()) return;
-    setInviting(true);
-    try {
-      await base44.users.inviteUser(inviteEmail.trim(), inviteRole);
-      toast({ title: "Invitation sent", description: `${inviteEmail} was invited as ${inviteRole}.` });
-      setInviteEmail("");
-      await load();
-    } catch (error) {
-      console.error(error);
-      toast({ title: "Invitation failed", description: "Check the email address and try again.", variant: "destructive" });
-    } finally {
-      setInviting(false);
-    }
+    toast({
+      title: "Invitations are unavailable",
+      description: "Use the approved protected server-side invitation workflow.",
+      variant: "destructive",
+    });
   };
 
   const filtered = users.filter((item) => {
@@ -82,11 +68,14 @@ export default function UsersPanel() {
     <div>
       <h2 className="font-display text-[20px] text-navy">Users</h2>
       <p className="mt-1.5 text-[12.5px] text-muted-foreground">
-        Administrator privileges are granted here only. Ordinary accounts cannot promote themselves.
+        User and administrator changes require an approved server-side identity workflow.
       </p>
 
       <form onSubmit={invite} className="mt-5 rounded-lg border border-border bg-card p-4">
         <p className="text-[12.5px] font-medium text-navy">Invite a user</p>
+        <p className="mt-1 text-[11.5px] text-muted-foreground">
+          Invitations are disabled until a protected, authorized server-side Edge Function is implemented.
+        </p>
         <div className="mt-3 flex flex-col gap-2 sm:flex-row sm:items-end">
           <div className="flex-1">
             <Label htmlFor="invite-email" className="text-[11.5px]">
@@ -99,6 +88,7 @@ export default function UsersPanel() {
               onChange={(event) => setInviteEmail(event.target.value)}
               placeholder="name@example.com"
               className="mt-1.5 text-[13px]"
+              disabled
             />
           </div>
           <div className="sm:w-40">
@@ -110,13 +100,14 @@ export default function UsersPanel() {
               value={inviteRole}
               onChange={(event) => setInviteRole(event.target.value)}
               className="mt-1.5 w-full rounded-md border border-input bg-white px-3 py-2.5 text-[13px] text-navy focus:outline-none"
+              disabled
             >
               <option value="user">User</option>
               <option value="admin">Administrator</option>
             </select>
           </div>
-          <Button type="submit" disabled={inviting} className="gap-1.5">
-            {inviting ? <Loader2 className="h-4 w-4 animate-spin" /> : <UserPlus className="h-4 w-4" />}
+          <Button type="submit" disabled className="gap-1.5">
+            <UserPlus className="h-4 w-4" />
             Invite
           </Button>
         </div>
@@ -173,7 +164,7 @@ export default function UsersPanel() {
                   </span>
                   <select
                     value={item.role || "user"}
-                    disabled={item.id === user?.id || busyId === item.id}
+                    disabled
                     onChange={(event) => changeRole(item, event.target.value)}
                     aria-label={`Change role for ${item.email}`}
                     className="rounded-md border border-input bg-white px-2 py-1.5 text-[11.5px] text-navy focus:outline-none disabled:opacity-50"

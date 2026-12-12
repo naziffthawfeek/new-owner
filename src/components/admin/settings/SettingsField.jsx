@@ -1,5 +1,13 @@
 import React from "react";
 
+/**
+ * @param {{
+ *   label: React.ReactNode,
+ *   hint?: React.ReactNode,
+ *   htmlFor?: string,
+ *   children: React.ReactNode
+ * }} props
+ */
 export default function SettingsField({ label, hint, htmlFor, children }) {
   return (
     <div>

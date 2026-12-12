@@ -8,6 +8,9 @@ import {
   structureSummary,
 } from "@/lib/investments";
 
+/**
+ * @param {{label: React.ReactNode, value?: React.ReactNode, onEdit?: () => void}} props
+ */
 function Row({ label, value, onEdit }) {
   return (
     <div className="flex items-start justify-between gap-3 border-b border-border/70 py-2.5 last:border-0">

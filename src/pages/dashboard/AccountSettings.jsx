@@ -12,21 +12,27 @@ import AvatarUploadDialog from "@/components/profile/AvatarUploadDialog";
 import { DISTRICTS } from "@/lib/marketplace";
 import { BIO_LIMIT, CONTACT_OPTIONS, USERNAME_HINT, saveProfile } from "@/lib/profile";
 
+/** @type {{display_name:string,username:string,phone:string,location:string,bio:string,avatar_url:string,contact_preference:string}} */
+const EMPTY_ACCOUNT_FORM = {
+  display_name: "",
+  username: "",
+  phone: "",
+  location: "",
+  bio: "",
+  avatar_url: "",
+  contact_preference: "platform_only",
+};
+
 export default function AccountSettings() {
   const { user, logout, checkUserAuth } = useAuth();
   const { toast } = useToast();
-  const [form, setForm] = useState({
-    display_name: "",
-    username: "",
-    phone: "",
-    location: "",
-    bio: "",
-    avatar_url: "",
-    contact_preference: "platform_only",
-  });
+  const [form, setForm] = useState(
+    /** @type {{display_name:string,username:string,phone:string,location:string,bio:string,avatar_url:string,contact_preference:string}} */
+    (EMPTY_ACCOUNT_FORM)
+  );
   const [saving, setSaving] = useState(false);
   const [avatarOpen, setAvatarOpen] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errors, setErrors] = useState(/** @type {Record<string,string>} */({}));
   const [formError, setFormError] = useState("");
 
   useEffect(() => {

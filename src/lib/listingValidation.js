@@ -9,11 +9,13 @@ export const LISTING_STEPS = [
 
 const isBlank = (value) => value === undefined || value === null || String(value).trim() === "";
 
+/** @param {number} step @param {Record<string, unknown>} form @returns {Record<string,string>} */
 export function validateListingStep(step, form) {
+  /** @type {Record<string,string>} */
   const errors = {};
 
   if (step === 0) {
-    if (isBlank(form.title) || form.title.trim().length < 8) {
+    if (isBlank(form.title) || String(form.title).trim().length < 8) {
       errors.title = "Use a descriptive title of at least 8 characters.";
     }
     if (!form.category) errors.category = "Choose the category that fits best.";
@@ -24,7 +26,7 @@ export function validateListingStep(step, form) {
   }
 
   if (step === 1) {
-    if (isBlank(form.description) || form.description.trim().length < 80) {
+    if (isBlank(form.description) || String(form.description).trim().length < 80) {
       errors.description = "Describe the business in at least 80 characters (about three sentences).";
     }
     if (isBlank(form.years_in_operation)) {
@@ -63,7 +65,7 @@ export function validateListingStep(step, form) {
   }
 
   if (step === 4) {
-    if (!form.photos || form.photos.length === 0) {
+    if (!Array.isArray(form.photos) || form.photos.length === 0) {
       errors.photos = "Add at least one photograph of the business.";
     }
   }
@@ -71,7 +73,9 @@ export function validateListingStep(step, form) {
   return errors;
 }
 
+/** @param {Record<string, unknown>} form @returns {Record<string,string>} */
 export function validateEntireListing(form) {
+  /** @type {Record<string,string>} */
   let errors = {};
   for (let step = 0; step < 5; step += 1) {
     errors = { ...errors, ...validateListingStep(step, form) };

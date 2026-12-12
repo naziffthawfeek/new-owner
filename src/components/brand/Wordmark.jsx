@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
+/** @param {{variant?: "dark"|"light", className?: string, to?: string}} props */
 export default function Wordmark({ variant = "dark", className, to = "/" }) {
   const light = variant === "light";
   return (

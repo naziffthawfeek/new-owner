@@ -15,7 +15,6 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import {
   formatLKR,
-  formatDate,
   timeAgo,
   STATUS_META,
   CATEGORIES,
@@ -30,6 +29,13 @@ import InquiryDialog from "@/components/listings/InquiryDialog";
 import ReportDialog from "@/components/listings/ReportDialog";
 import { Skeleton } from "@/components/ui/skeleton";
 
+/**
+ * @param {{
+ *   label:string,
+ *   value?:React.ReactNode,
+ *   icon?:React.ComponentType<{className?:string,strokeWidth?:string|number}>
+ * }} props
+ */
 function Detail({ label, value, icon: Icon }) {
   if (!value) return null;
   return (

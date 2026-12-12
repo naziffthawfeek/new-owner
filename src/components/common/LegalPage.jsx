@@ -1,6 +1,16 @@
 import React from "react";
 import { cn } from "@/lib/utils";
 
+/**
+ * @param {{
+ *   eyebrow:string,
+ *   title:string,
+ *   updated:string,
+ *   intro:string,
+ *   sections:Array<{heading:string,paragraphs:string[],bullets?:string[]}>,
+ *   className?:string
+ * }} props
+ */
 export default function LegalPage({ eyebrow, title, updated, intro, sections, className }) {
   return (
     <div className={cn("container-page py-12 lg:py-16", className)}>

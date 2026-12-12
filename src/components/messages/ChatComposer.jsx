@@ -1,6 +1,18 @@
 import React from "react";
 import { Loader2, Send } from "lucide-react";
 
+/**
+ * @param {{
+ *   value: string,
+ *   onChange: (value:string)=>void,
+ *   onSubmit: (event: React.FormEvent<HTMLFormElement>)=>void|Promise<void>,
+ *   sending: boolean,
+ *   disabled?: boolean,
+ *   disabledNote?: React.ReactNode,
+ *   placeholder?: string,
+ *   error?: React.ReactNode
+ * }} props
+ */
 export default function ChatComposer({
   value,
   onChange,

@@ -5,6 +5,16 @@ export function ErrorText({ children }) {
   return <p className="mt-1.5 text-[11.5px] text-rose-700">{children}</p>;
 }
 
+/**
+ * @param {{
+ *   label: React.ReactNode,
+ *   htmlFor?: string,
+ *   hint?: React.ReactNode,
+ *   error?: React.ReactNode,
+ *   required?: boolean,
+ *   children: React.ReactNode
+ * }} props
+ */
 export default function FormField({ label, htmlFor, hint, error, required, children }) {
   return (
     <div>

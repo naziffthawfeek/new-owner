@@ -14,7 +14,9 @@ const SheetClose = SheetPrimitive.Close
 
 const SheetPortal = SheetPrimitive.Portal
 
-const SheetOverlay = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof SheetPrimitive.Overlay> & {className?: string}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function SheetOverlayRender({ className, ...props }, ref) {
+  return (
   <SheetPrimitive.Overlay
     className={cn(
       "fixed inset-0 z-50 bg-black/80  data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
@@ -22,7 +24,9 @@ const SheetOverlay = React.forwardRef(({ className, ...props }, ref) => (
     )}
     {...props}
     ref={ref} />
-))
+  )
+}
+const SheetOverlay = React.forwardRef(SheetOverlayRender)
 SheetOverlay.displayName = SheetPrimitive.Overlay.displayName
 
 const sheetVariants = cva(
@@ -44,7 +48,9 @@ const sheetVariants = cva(
   }
 )
 
-const SheetContent = React.forwardRef(({ side = "right", className, children, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof SheetPrimitive.Content> & {side?: "top"|"bottom"|"left"|"right", className?: string, children?: React.ReactNode}} props @param {React.ForwardedRef<HTMLDivElement>} ref */
+function SheetContentRender({ side = "right", className, children, ...props }, ref) {
+  return (
   <SheetPortal>
     <SheetOverlay />
     <SheetPrimitive.Content ref={ref} className={cn(sheetVariants({ side }), className)} {...props}>
@@ -56,43 +62,59 @@ const SheetContent = React.forwardRef(({ side = "right", className, children, ..
       {children}
     </SheetPrimitive.Content>
   </SheetPortal>
-))
+  )
+}
+const SheetContent = React.forwardRef(SheetContentRender)
 SheetContent.displayName = SheetPrimitive.Content.displayName
 
-const SheetHeader = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function SheetHeader({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col space-y-2 text-center sm:text-left", className)}
     {...props} />
-)
+  )
+}
 SheetHeader.displayName = "SheetHeader"
 
-const SheetFooter = ({
+/** @param {React.HTMLAttributes<HTMLDivElement> & {className?: string}} props */
+function SheetFooter({
   className,
   ...props
-}) => (
+}) {
+  return (
   <div
     className={cn("flex flex-col-reverse sm:flex-row sm:justify-end sm:space-x-2", className)}
     {...props} />
-)
+  )
+}
 SheetFooter.displayName = "SheetFooter"
 
-const SheetTitle = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof SheetPrimitive.Title> & {className?: string}} props @param {React.ForwardedRef<HTMLHeadingElement>} ref */
+function SheetTitleRender({ className, ...props }, ref) {
+  return (
   <SheetPrimitive.Title
     ref={ref}
     className={cn("text-lg font-semibold text-foreground", className)}
     {...props} />
-))
+  )
+}
+const SheetTitle = React.forwardRef(SheetTitleRender)
 SheetTitle.displayName = SheetPrimitive.Title.displayName
 
-const SheetDescription = React.forwardRef(({ className, ...props }, ref) => (
+/** @param {React.ComponentPropsWithoutRef<typeof SheetPrimitive.Description> & {className?: string}} props @param {React.ForwardedRef<HTMLParagraphElement>} ref */
+function SheetDescriptionRender({ className, ...props }, ref) {
+  return (
   <SheetPrimitive.Description
     ref={ref}
     className={cn("text-sm text-muted-foreground", className)}
     {...props} />
-))
+  )
+}
+const SheetDescription = React.forwardRef(SheetDescriptionRender)
 SheetDescription.displayName = SheetPrimitive.Description.displayName
 
 export {
