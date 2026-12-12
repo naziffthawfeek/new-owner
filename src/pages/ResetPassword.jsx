@@ -1,6 +1,6 @@
-import React, { useState } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { base44 } from "@/api/base44Client";
+import React, { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { supabase } from "@/lib/supabaseClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -8,13 +8,32 @@ import { Lock, Loader2, AlertTriangle } from "lucide-react";
 import AuthLayout from "@/components/AuthLayout";
 
 export default function ResetPassword() {
-  const [searchParams] = useSearchParams();
-  const resetToken = searchParams.get("token");
-
   const [newPassword, setNewPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [checkingLink, setCheckingLink] = useState(true);
+  const [validLink, setValidLink] = useState(false);
+
+  useEffect(() => {
+    const prepareRecovery = async () => {
+      const params = new URLSearchParams(window.location.search);
+      const code = params.get("code");
+      try {
+        if (code) {
+          const { error } = await supabase.auth.exchangeCodeForSession(code);
+          if (error) throw error;
+        }
+        const { data } = await supabase.auth.getSession();
+        setValidLink(Boolean(data?.session));
+      } catch {
+        setValidLink(false);
+      } finally {
+        setCheckingLink(false);
+      }
+    };
+    prepareRecovery();
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -25,7 +44,9 @@ export default function ResetPassword() {
     }
     setLoading(true);
     try {
-      await base44.auth.resetPassword({ resetToken, newPassword });
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) throw error;
+      await supabase.auth.signOut();
       window.location.href = "/login";
     } catch (err) {
       setError(err.message || "Failed to reset password");
@@ -34,7 +55,15 @@ export default function ResetPassword() {
     }
   };
 
-  if (!resetToken) {
+  if (checkingLink) {
+    return (
+      <AuthLayout icon={Lock} title="Checking reset link" subtitle="Please wait">
+        <div className="flex justify-center"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      </AuthLayout>
+    );
+  }
+
+  if (!validLink) {
     return (
       <AuthLayout
         icon={AlertTriangle}

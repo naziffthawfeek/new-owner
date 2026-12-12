@@ -1,12 +1,4 @@
-import { createClient } from '@base44/sdk';
-import { appParams } from '@/lib/app-params';
-
-const { appId, token, functionsVersion, appBaseUrl } = appParams;
-
-export const base44 = createClient({
-  appId,
-  token,
-  functionsVersion,
-  serverUrl: '',
-  appBaseUrl
-});
+// Temporary compatibility export for entities that have not yet been migrated
+// to direct Supabase queries. Authentication and app settings in this module
+// use Supabase; no Base44 SDK or Base44 network request is made.
+export { base44 } from "../../supabase/adapter/base44Shim.js";
