@@ -1,22 +1,13 @@
 import { createClient } from "@supabase/supabase-js";
+import publicConfig from "../../supabase/public-config.json";
 
-// Configuration is resolved in this order:
-// 1. build-time env vars (self-hosted / Vercel deployments)
-// 2. runtime config loaded by main.jsx from /supabase-config.json
-const runtime =
-  typeof window !== "undefined" ? window.__SUPABASE_CONFIG__ : null;
-
-const url = import.meta.env.VITE_SUPABASE_URL || runtime?.url;
+// Build-time env vars win (self-hosted / Vercel deployments). Otherwise the
+// project's public settings bundled with the app are used.
+const url = import.meta.env.VITE_SUPABASE_URL || publicConfig.url;
 const anonKey =
   import.meta.env.VITE_SUPABASE_ANON_KEY ||
   import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ||
-  runtime?.anonKey;
-
-if (!url || !anonKey) {
-  throw new Error(
-    "Missing Supabase configuration. Could not load /supabase-config.json, and VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY are not set."
-  );
-}
+  publicConfig.anonKey;
 
 export const supabase = createClient(url, anonKey, {
   auth: {
