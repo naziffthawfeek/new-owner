@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { supabase } from '@/lib/supabaseClient';
+import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 
 
@@ -22,12 +22,8 @@ export default function PageNotFound({}) {
         queryKey: ['user'],
         queryFn: async () => {
             try {
-                const { data: sessionData } = await supabase.auth.getSession();
-                if (!sessionData?.session) return { user: null, isAuthenticated: false };
-                const userId = sessionData.session.user.id;
-                const { data: profile } = await supabase.from("profiles").select("*").eq("id", userId).maybeSingle();
-                const { data: isAdmin } = await supabase.rpc("is_admin");
-                return { user: { ...profile, id: userId, role: isAdmin ? "admin" : "user" }, isAuthenticated: true };
+                const user = await base44.auth.me();
+                return { user, isAuthenticated: true };
             } catch (error) {
                 return { user: null, isAuthenticated: false };
             }
