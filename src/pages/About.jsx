@@ -133,10 +133,10 @@ export default function About() {
               The company
             </p>
             <h2 className="mt-2 font-display text-[24px] leading-tight text-navy sm:text-[28px]">
-              Built and operated by Beonz Technologies
+              Built and operated by Beonz
             </h2>
             <div className="mt-4 space-y-4 text-[14px] leading-[1.85] text-navy/75">
-              <p>New Owner is a platform of Beonz Technologies. Beonz Technologies is the company that designs, builds and runs the product
+              <p>New Owner is a platform of Beonz. Beonz Technologies is the company that designs, builds and runs the platform.
 
 
               </p>
